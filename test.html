@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>學習角落 2.3｜CLAY PET</title>
+<title>學習角落 2.5｜CLAY PET</title>
 <style>
 :root{
   font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;
@@ -129,7 +129,7 @@ input[type=checkbox]{accent-color:#db8d8d}
 .stat{background:#fff0d5;border:1px solid #f2dfbd;border-radius:19px;padding:16px}
 .stat:nth-child(2){background:#fbe6e8;border-color:#f5d3d8}.stat:nth-child(3){background:#e4f2e4;border-color:#d4e9d7}
 .stat strong{font-size:29px;color:#685247}.item,.hw-day{border:2px solid #f2e8db;border-radius:19px;background:#fffefa;overflow:hidden}
-.pill{background:#f9e6ed;color:#a55d79}.status.done,.status.present{background:#dff1dc;color:#47784b}.status.correct{background:#fff0c9;color:#a27934}
+.pill{background:#e5edf5;color:#806b55}.status.done,.status.present{background:#dff1dc;color:#47784b}.status.correct{background:#fff0c9;color:#a27934}
 .curriculum-box,.today-card{background:linear-gradient(125deg,#fff0d6,#fff9ec);border:2px solid #f3dfc0;border-radius:21px}
 .day-head{background:#fff0d6;color:#785c48}.schedule span{border-radius:14px;border-color:#f0e2cf}
 .tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:9px;padding:4px 2px 10px;position:sticky;top:0;z-index:10;background:#fff8edf5;backdrop-filter:blur(10px)}
@@ -159,20 +159,20 @@ input[type=checkbox]{accent-color:#db8d8d}
 /* 2026 學習角落寵物與獎品 */
 .pet-emoji{transition:font-size .8s ease,transform .4s;transform-origin:bottom center;display:inline-block}
 .pet-stage{background:linear-gradient(180deg,#ffe7ec,#fbe3c6 76%);min-height:310px}
-.reward-card{margin:20px 0;padding:18px;border-radius:22px;background:#fff8f5;border:2px solid #f6e1e8}
+.reward-card{margin:20px 0;padding:18px;border-radius:22px;background:#fff8f5;border:2px solid #e5edf5}
 .gift-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:15px 0}
-.gift-box{min-height:105px;border-radius:18px;background:linear-gradient(#f9e2eb,#fff5f8);border:2px solid #f0cddc;color:#9c647c;font-size:42px;padding:10px 3px}
-.gift-box small{display:block;font-size:12px;color:#93677a;margin-top:5px}
-.bag-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 0;border-bottom:1px dashed #ecd7dd}
-.pet-modal{position:fixed;inset:0;z-index:400;background:#4d354c80;display:grid;place-items:center;padding:16px}
+.gift-box{min-height:105px;border-radius:18px;background:linear-gradient(#e5edf5,#fff5f8);border:2px solid #e5edf5;color:#806b55;font-size:42px;padding:10px 3px}
+.gift-box small{display:block;font-size:12px;color:#806b55;margin-top:5px}
+.bag-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 0;border-bottom:1px dashed #e5edf5}
+.pet-modal{position:fixed;inset:0;z-index:400;background:#806b5580;display:grid;place-items:center;padding:16px}
 .pet-dialog{background:#fffaf6;border-radius:24px;padding:20px;width:min(440px,100%);max-height:85vh;overflow-y:auto}
 .pet-choice-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:15px 0}
-.pet-choice{font-size:32px;background:#fff1f3;border:2px solid #f3e2e8;color:#604a55;padding:12px 3px;border-radius:15px}
-.pet-choice.chosen{border-color:#d47c9e;background:#f8d9e5}
+.pet-choice{font-size:32px;background:#fff1f3;border:2px solid #e5edf5;color:#806b55;padding:12px 3px;border-radius:15px}
+.pet-choice.chosen{border-color:#806b55;background:#e5edf5}
 .food-fly{position:absolute;bottom:8px;left:50%;font-size:43px;animation:foodFly 1s ease-in forwards;pointer-events:none}
 @keyframes foodFly{0%{transform:translate(-50%,30px) scale(1);opacity:1}90%{transform:translate(-50%,-155px) scale(.5);opacity:1}100%{transform:translate(-50%,-170px) scale(.1);opacity:0}}
-.evo-overlay{position:fixed;inset:0;z-index:500;display:grid;place-items:center;background:#f9dfe8df;overflow:hidden;pointer-events:none}
-.evo-popup{z-index:2;text-align:center;background:#fff8f2;border-radius:28px;padding:30px 18px;font-size:26px;font-weight:900;color:#a15e7c;animation:evoPop .5s ease}
+.evo-overlay{position:fixed;inset:0;z-index:500;display:grid;place-items:center;background:#e5edf5df;overflow:hidden;pointer-events:none}
+.evo-popup{z-index:2;text-align:center;background:#fff8f2;border-radius:28px;padding:30px 18px;font-size:26px;font-weight:900;color:#806b55;animation:evoPop .5s ease}
 .evo-popup small{font-size:14px;display:block}
 .evo-confetti{position:absolute;top:-30px;font-size:25px;animation:evoFall 2.3s linear forwards}
 @keyframes evoPop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
@@ -190,7 +190,7 @@ input[type=checkbox]{accent-color:#db8d8d}
 @media(max-width:360px){.site-brand .muted{font-size:10px}.site-brand h1{font-size:20px}}
 /* 日記心情：大顆愛心、五等分觸控區、清楚的選取狀態 */
 .mood-section{background:#fff8f6;border:1px solid #f7e4e5;border-radius:22px;padding:17px 10px;margin:5px 0}
-.mood-section>strong{display:block;text-align:center;color:#795b62;font-size:18px}
+.mood-section>strong{display:block;text-align:center;color:#806b55;font-size:18px}
 .mood-section>p{text-align:center;font-size:12px;margin:6px 0 13px}
 .diary-moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;max-width:520px;margin:auto}
 .diary-moods .mood-option{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;position:relative;min-width:0;padding:4px 0 7px;border:0;background:transparent;border-radius:15px;cursor:pointer}
@@ -199,32 +199,32 @@ input[type=checkbox]{accent-color:#db8d8d}
 .mood-art svg{position:absolute;inset:0;width:100%;height:100%}
 .mood-face{position:relative;z-index:1;color:#4b2529;font-size:clamp(18px,5vw,27px);font-weight:900;margin-top:7px;line-height:1}
 .mood-label{font-size:12px;color:#856c6f;font-weight:700;white-space:nowrap}
-.mood-option:has(input:checked){background:#fff0f2;box-shadow:inset 0 0 0 2px #e8a1b5}
+.mood-option:has(input:checked){background:#fff0f2;box-shadow:inset 0 0 0 2px #806b55}
 .mood-option:has(input:checked) .mood-art{transform:translateY(-5px) scale(1.10);filter:drop-shadow(0 5px 0 #d59b9b55)}
-.mood-option:focus-within{outline:3px solid #ad7695;outline-offset:2px}
+.mood-option:focus-within{outline:3px solid #806b55;outline-offset:2px}
 @media(max-width:390px){.mood-label{font-size:11px}.mood-section{padding:14px 7px}}
 @media(prefers-reduced-motion:reduce){.mood-art{transition:none!important}}
 
 /* 成績管理：手機優先的上下排列 */
-.grade-section{background:#FFFCF9;border:1px solid #F0DEE4;border-radius:20px;padding:16px;margin:15px 0;box-shadow:0 4px 14px #9b677012}
-.grade-section h3{color:#7E5266;margin:4px 0 12px}
+.grade-section{background:#FFFCF9;border:1px solid #e5edf5;border-radius:20px;padding:16px;margin:15px 0;box-shadow:0 4px 14px #806b5512}
+.grade-section h3{color:#806b55;margin:4px 0 12px}
 .grade-chart-scroll{width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;background:#FFF7F8;border-radius:15px;padding:8px 2px}
 .grade-chart-scroll svg{display:block;max-width:none}
 .grade-chart-scroll [data-grade-point]{cursor:pointer;outline-offset:2px}
-.grade-chart-scroll [data-grade-point]:focus{outline:2px solid #B9688B}
-.grade-point-detail{background:#F9E6EC;color:#784F61;border-radius:13px;padding:12px 14px;margin-top:12px;line-height:1.7;overflow-wrap:anywhere}
-.grade-legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:8px 0 12px}.grade-legend-item{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#775C67}.grade-legend-item i{display:inline-block;width:12px;height:12px;border-radius:50%}.grade-section .item{background:white}
+.grade-chart-scroll [data-grade-point]:focus{outline:2px solid #806b55}
+.grade-point-detail{background:#e5edf5;color:#806b55;border-radius:13px;padding:12px 14px;margin-top:12px;line-height:1.7;overflow-wrap:anywhere}
+.grade-legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:8px 0 12px}.grade-legend-item{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#806b55}.grade-legend-item i{display:inline-block;width:12px;height:12px;border-radius:50%}.grade-section .item{background:white}
 @media(max-width:600px){.grade-section{padding:12px}.grade-section .formgrid{grid-template-columns:1fr}}
 
 .notice-body{white-space:pre-wrap;line-height:1.8;overflow-wrap:anywhere}
-.notice-pinned{border-color:#e5b7c4;background:#fff8f9}
+.notice-pinned{border-color:#e5edf5;background:#fff8f9}
 .notice-home{margin:20px 0}
 
 /* 課前測驗：延續學習角落奶油粉色系 */
 .quiz-play{background:#fffdf9;border:1px solid #f2dfd4;border-radius:20px;padding:clamp(18px,4vw,28px);margin-top:16px;box-shadow:0 5px 18px #d8b7a41a}
 .quiz-play-head{display:flex;justify-content:space-between;gap:10px;color:#8a746d;font-size:14px;font-weight:700}
 .quiz-progress{height:7px;background:#f8eae5;border-radius:30px;margin:12px 0 25px;overflow:hidden}
-.quiz-progress>div{height:100%;background:#df969e;border-radius:30px;transition:width .2s}
+.quiz-progress>div{height:100%;background:#806b55;border-radius:30px;transition:width .2s}
 .quiz-prompt{font-size:clamp(19px,3vw,24px);line-height:1.7;color:#594c49;margin:0 0 22px;white-space:pre-wrap}
 .quiz-choices{display:grid;gap:11px;margin-bottom:16px}
 .quiz-choice{display:flex!important;align-items:center;text-align:left!important;gap:14px;width:100%;padding:15px 16px!important;background:#fffaf6!important;color:#594c49!important;border:1.5px solid #ead9d0!important;border-radius:14px!important;font-size:16px;line-height:1.5;cursor:pointer;box-shadow:none!important}
@@ -237,36 +237,36 @@ input[type=checkbox]{accent-color:#db8d8d}
 .quiz-feedback p{margin:8px 0 0;white-space:pre-wrap}
 .quiz-feedback-good{background:#edf8ef;color:#326b46}
 .quiz-feedback-bad{background:#fff0ef;color:#9b5350}
-.quiz-score{font-size:27px;font-weight:800;color:#d1848d}
+.quiz-score{font-size:27px;font-weight:800;color:#806b55}
 .quiz-review{border-top:1px solid #f0e4dc;padding:16px 0;line-height:1.6}
 .quiz-review p{margin:6px 0;white-space:pre-wrap}
 .quiz-good-text{color:#468458}.quiz-bad-text{color:#bd6663}
 
 /* 首頁雙角色儀表板｜延續原本奶油粉色系 */
-.home-welcome{display:flex;position:relative;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(120deg,#fff0db,#fff5ed 65%,#ffe6ed);border:2px solid #f2dfc7;border-radius:23px;padding:20px;margin-bottom:14px}
-.home-welcome h2{margin:9px 0 4px}.home-hero-emoji{font-size:54px;line-height:1.2}.home-petbar{width:100%;margin-top:7px}.home-petbar .top{font-size:14px}.home-petbar small{color:#987e78}.home-track{height:11px;background:#f4dfd6;border-radius:50px;overflow:hidden;margin:8px 0}.home-track>div{height:100%;background:linear-gradient(90deg,#e8a0ae,#d68b9b);border-radius:50px}
-.home-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.home-stats>div{background:#fffaf4;border:1px solid #f0e0d2;border-radius:17px;padding:16px 8px;text-align:center}.home-stats b{display:block;font-size:clamp(23px,4vw,32px);color:#9d6679}.home-stats small{display:block;color:#8d7972;font-size:12px;margin-top:5px}
-.home-block{border:1px solid #f1e1d5;border-radius:20px;padding:16px;margin:14px 0;background:#fffdf9}.home-block h3{margin:4px 0 13px}.home-block .top{margin-bottom:8px}.home-block .top button{font-size:13px;min-height:34px;padding:7px 10px}.home-list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #f2e9e0}.home-list-row:last-child{border:0}.home-list-row>div{min-width:0}.home-list-row p{margin:5px 0 0;font-size:13px;overflow-wrap:anywhere}.home-list-row button{white-space:nowrap}.home-score{color:#38916b;font-size:23px;white-space:nowrap}.home-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.home-quick button{text-align:left;min-height:53px;background:#fff1e7;color:#805e66;border:1px solid #f0d7d7}
-.quiz-import{background:#fff6f4;border:1px dashed #dca9b6;border-radius:16px;padding:14px;margin:15px 0}.quiz-import input[type=file]{width:100%;max-width:100%}.quiz-import .muted{font-size:13px}.quiz-question-edit{margin:13px 0}.quiz-question-edit label{display:block;margin:10px 0}.quiz-question-edit .top h4{margin:0}
+.home-welcome{display:flex;position:relative;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(120deg,#fff0db,#fff5ed 65%,#e5edf5);border:2px solid #f2dfc7;border-radius:23px;padding:20px;margin-bottom:14px}
+.home-welcome h2{margin:9px 0 4px}.home-hero-emoji{font-size:54px;line-height:1.2}.home-petbar{width:100%;margin-top:7px}.home-petbar .top{font-size:14px}.home-petbar small{color:#987e78}.home-track{height:11px;background:#f4dfd6;border-radius:50px;overflow:hidden;margin:8px 0}.home-track>div{height:100%;background:linear-gradient(90deg,#806b55,#806b55);border-radius:50px}
+.home-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.home-stats>div{background:#fffaf4;border:1px solid #f0e0d2;border-radius:17px;padding:16px 8px;text-align:center}.home-stats b{display:block;font-size:clamp(23px,4vw,32px);color:#806b55}.home-stats small{display:block;color:#8d7972;font-size:12px;margin-top:5px}
+.home-block{border:1px solid #f1e1d5;border-radius:20px;padding:16px;margin:14px 0;background:#fffdf9}.home-block h3{margin:4px 0 13px}.home-block .top{margin-bottom:8px}.home-block .top button{font-size:13px;min-height:34px;padding:7px 10px}.home-list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #f2e9e0}.home-list-row:last-child{border:0}.home-list-row>div{min-width:0}.home-list-row p{margin:5px 0 0;font-size:13px;overflow-wrap:anywhere}.home-list-row button{white-space:nowrap}.home-score{color:#38916b;font-size:23px;white-space:nowrap}.home-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.home-quick button{text-align:left;min-height:53px;background:#fff1e7;color:#806b55;border:1px solid #f0d7d7}
+.quiz-import{background:#fff6f4;border:1px dashed #806b55;border-radius:16px;padding:14px;margin:15px 0}.quiz-import input[type=file]{width:100%;max-width:100%}.quiz-import .muted{font-size:13px}.quiz-question-edit{margin:13px 0}.quiz-question-edit label{display:block;margin:10px 0}.quiz-question-edit .top h4{margin:0}
 @media(max-width:600px){.home-welcome{padding:15px}.home-hero-emoji{font-size:42px}.home-block{padding:13px}.home-stats{gap:6px}.home-stats>div{padding:13px 4px}.home-stats small{font-size:11px}}
 
 /* 學生首頁：手機優先的快捷入口與學習摘要 */
 .student-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
-.student-shortcuts button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;min-height:80px;padding:15px!important;text-align:left;border-radius:17px!important;background:#fff4ee!important;border:1px solid #f0d9d1!important;color:#805a66!important;font-weight:750}
+.student-shortcuts button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;min-height:80px;padding:15px!important;text-align:left;border-radius:17px!important;background:#fff4ee!important;border:1px solid #f0d9d1!important;color:#806b55!important;font-weight:750}
 .student-shortcuts button:nth-child(3){background:#fff0f4!important}.student-shortcuts button:nth-child(4){background:#fff9e9!important}
 .student-shortcuts button small{font-weight:400;font-size:12px;color:#9a807b}
 .student-achievements{display:flex;flex-wrap:wrap;gap:8px}
 .student-achievements span{border-radius:12px;background:#fff2ec;border:1px solid #f3e2d9;padding:10px 12px;color:#795e61;font-size:13px}
-.student-achievements b{color:#bd7185}
+.student-achievements b{color:#806b55}
 @media(max-width:420px){.home-welcome{padding:16px}.home-stats>div{padding:12px 5px}.student-shortcuts button{min-height:75px;padding:11px!important}.home-block{padding:13px}}
-#returnHomeBtn{position:fixed;right:16px;bottom:20px;z-index:999;background:#e9a4b5!important;color:#633d4b!important;border:1px solid #e8b8c1!important;border-radius:999px!important;box-shadow:0 5px 20px #77515a33;padding:11px 16px!important;font-size:14px!important;font-weight:750}
+#returnHomeBtn{position:fixed;right:16px;bottom:20px;z-index:999;background:#806b55!important;color:#806b55!important;border:1px solid #e5edf5!important;border-radius:999px!important;box-shadow:0 5px 20px #806b5533;padding:11px 16px!important;font-size:14px!important;font-weight:750}
 @media(max-width:600px){#returnHomeBtn{right:12px;bottom:15px;padding:10px 13px!important}}
 
-.xp-toast{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;background:#4d333a44;overflow:hidden}
-.xp-toast-card{position:relative;z-index:1;width:min(90vw,340px);padding:28px 18px;text-align:center;background:#fff9f2;border:3px solid #f4d8df;border-radius:25px;box-shadow:0 16px 55px #8d637355;animation:xp-pop .4s ease}
+.xp-toast{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;background:#806b5544;overflow:hidden}
+.xp-toast-card{position:relative;z-index:1;width:min(90vw,340px);padding:28px 18px;text-align:center;background:#fff9f2;border:3px solid #e5edf5;border-radius:25px;box-shadow:0 16px 55px #806b5555;animation:xp-pop .4s ease}
 .xp-toast-emoji{font-size:44px;animation:xp-bounce .8s infinite alternate}
-.xp-toast-card strong{display:block;color:#be738b;font-size:27px;margin:12px}
-.xp-toast-card p{color:#856b71}
+.xp-toast-card strong{display:block;color:#806b55;font-size:27px;margin:12px}
+.xp-toast-card p{color:#806b55}
 .xp-star{position:absolute;top:70%;font-size:23px;animation:xp-float 1.5s ease-out forwards}
 @keyframes xp-pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes xp-bounce{to{transform:translateY(-13px)}}
@@ -286,21 +286,21 @@ input[type=checkbox]{accent-color:#db8d8d}
 .student-grade-table thead{background:#fff2f6}
 .student-grade-table tbody tr:nth-child(even){background:#fffafc}
 .student-grade-table td:nth-child(3){min-width:120px}
-.student-grade-score{white-space:nowrap;color:#a44e75}
+.student-grade-score{white-space:nowrap;color:#806b55}
 
 /* 學生首頁：iPhone 風格紅色數字徽章，獨立浮在卡片右上角 */
 .student-shortcuts button{position:relative}
 .student-shortcuts button{overflow:visible!important;isolation:isolate;padding-right:54px!important}
-.student-shortcuts .todo-dot{position:absolute!important;display:flex!important;align-items:center;justify-content:center;top:-10px!important;right:-9px!important;left:auto!important;bottom:auto!important;z-index:15!important;min-width:29px;height:29px;width:auto;padding:0 6px;box-sizing:border-box;border-radius:999px;background:#f0192f!important;color:white!important;font:700 15px/1 system-ui,-apple-system,sans-serif!important;border:2px solid white!important;box-shadow:0 2px 5px #9e5769aa;pointer-events:none;flex:none!important;white-space:nowrap}
+.student-shortcuts .todo-dot{position:absolute!important;display:flex!important;align-items:center;justify-content:center;top:-10px!important;right:-9px!important;left:auto!important;bottom:auto!important;z-index:15!important;min-width:29px;height:29px;width:auto;padding:0 6px;box-sizing:border-box;border-radius:999px;background:#f0192f!important;color:white!important;font:700 15px/1 system-ui,-apple-system,sans-serif!important;border:2px solid white!important;box-shadow:0 2px 5px #806b55aa;pointer-events:none;flex:none!important;white-space:nowrap}
 .student-shortcuts .todo-dot[data-count="large"]{font-size:12px!important}
 .student-shortcuts button:focus-visible{outline:3px solid #df7993;outline-offset:2px}
-.teacher-overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:10px;margin:12px 0}.teacher-student-card{border:1px solid #f0d9d9;border-radius:14px;background:#fff8f5;padding:13px}.teacher-student-card h4{margin:0 0 9px}.teacher-student-card p{margin:6px 0;color:#876b70;font-size:13px}.teacher-alert{display:inline-flex;align-items:center;justify-content:center;background:#ed1c34;color:white;border-radius:999px;min-width:25px;height:25px;padding:0 6px;font-weight:800;font-size:13px;box-shadow:0 2px 5px #b24d5b55}.teacher-alert.inline{vertical-align:middle;margin-left:6px}.gift-card{background:linear-gradient(125deg,#fff0c9,#ffe6ee);border:2px solid #f3cba9;border-radius:16px;padding:18px;margin:14px 0}.gift-card h3{margin:0 0 8px}.gift-card button{background:#e4769d}
+.teacher-overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:10px;margin:12px 0}.teacher-student-card{border:1px solid #f0d9d9;border-radius:14px;background:#fff8f5;padding:13px}.teacher-student-card h4{margin:0 0 9px}.teacher-student-card p{margin:6px 0;color:#876b70;font-size:13px}.teacher-alert{display:inline-flex;align-items:center;justify-content:center;background:#ed1c34;color:white;border-radius:999px;min-width:25px;height:25px;padding:0 6px;font-weight:800;font-size:13px;box-shadow:0 2px 5px #b24d5b55}.teacher-alert.inline{vertical-align:middle;margin-left:6px}.gift-card{background:linear-gradient(125deg,#fff0c9,#e5edf5);border:2px solid #f3cba9;border-radius:16px;padding:18px;margin:14px 0}.gift-card h3{margin:0 0 8px}.gift-card button{background:#e4769d}
 
 /* 寵物 XP 明細：學生與老師共用 */
 .xp-history-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .xp-history-table{width:100%;min-width:480px;border-collapse:collapse;font-size:14px;text-align:left}
 .xp-history-table th,.xp-history-table td{padding:11px 12px;border-bottom:1px solid #eedee3}
-.xp-history-table th{background:#fff0f5;color:#87576a}
+.xp-history-table th{background:#fff0f5;color:#806b55}
 .xp-history-table tbody tr:nth-child(even){background:#fffafb}
 .xp-history-positive{color:#278c63;font-weight:700;white-space:nowrap}
 .xp-history-negative{color:#bb4960;font-weight:700;white-space:nowrap}
@@ -311,19 +311,19 @@ input[type=checkbox]{accent-color:#db8d8d}
 .teacher-workspace-header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
 .teacher-workspace-header h2{margin:0 0 6px;font-size:clamp(25px,4vw,32px);color:#604b49}
 .teacher-workspace-header p{margin:0;color:#9b8580;font-size:14px}
-.teacher-workspace-label{background:#f9e7eb;color:#a15b72;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;white-space:nowrap}
+.teacher-workspace-label{background:#f9e7eb;color:#806b55;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;white-space:nowrap}
 .teacher-workspace-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .teacher-workspace-stat{border:1px solid #f1e0d8;border-radius:17px;padding:15px 10px;background:#fffaf7;text-align:center}
 .teacher-workspace-stat .stat-icon{display:block;font-size:20px;margin-bottom:6px}
-.teacher-workspace-stat strong{display:block;font-size:29px;color:#9d6878;line-height:1.2}
+.teacher-workspace-stat strong{display:block;font-size:29px;color:#806b55;line-height:1.2}
 .teacher-workspace-stat small{display:block;margin-top:5px;color:#947f7a;font-size:12px}
 .teacher-today-card{display:flex;align-items:center;gap:14px;border:1px solid #f1dcca;background:linear-gradient(115deg,#fff3df,#fff7ee 58%,#ffecf1);border-radius:18px;padding:16px 18px}
 .teacher-today-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:#fff9f4;font-size:25px;flex:none}
 .teacher-today-info{min-width:0;flex:1}
 .teacher-today-info small{display:block;color:#a18079;font-size:12px;margin-bottom:4px}
-.teacher-today-info strong{display:block;color:#73545b;font-size:20px}
+.teacher-today-info strong{display:block;color:#806b55;font-size:20px}
 .teacher-today-info p{margin:4px 0 0;color:#9a827e;font-size:12px}
-.teacher-today-card .teacher-today-tag{background:#fff9f5;color:#a56a78;border:1px solid #f0dbd7;border-radius:999px;padding:6px 10px;font-size:12px;white-space:nowrap}
+.teacher-today-card .teacher-today-tag{background:#fff9f5;color:#806b55;border:1px solid #f0dbd7;border-radius:999px;padding:6px 10px;font-size:12px;white-space:nowrap}
 .teacher-workspace-section{background:#fffdfb;border:1px solid #efdfd6;border-radius:18px;padding:17px}
 .teacher-workspace-section .section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .teacher-workspace-section .section-head h3{margin:0;color:#654d4c;font-size:19px}
@@ -335,7 +335,7 @@ input[type=checkbox]{accent-color:#db8d8d}
 .teacher-review-row p{margin:5px 0;color:#98837e;font-size:12px}
 .teacher-review-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
 .teacher-review-actions button{font-size:12px;padding:8px 10px;min-height:34px}
-.teacher-review-count{display:inline-block;border-radius:999px;background:#ffe2e8;color:#aa4e67;font-size:12px;padding:4px 9px}
+.teacher-review-count{display:inline-block;border-radius:999px;background:#e5edf5;color:#806b55;font-size:12px;padding:4px 9px}
 .teacher-workspace-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
 .teacher-workspace-quick button{background:#fff1e8;border:1px solid #f1dcd7;color:#7b5c61;min-height:60px;font-size:13px}
 @media(max-width:650px){.teacher-workspace-quick{grid-template-columns:repeat(2,minmax(0,1fr))}.teacher-review-row{align-items:flex-start;flex-direction:column}.teacher-review-actions{justify-content:flex-start}.teacher-today-card{padding:13px}.teacher-today-tag{display:none}}
@@ -355,7 +355,7 @@ input[type=checkbox]{accent-color:#db8d8d}
 .teacher-subject-status{font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px;white-space:nowrap}
 .teacher-subject-status.ok{background:#e3f4e6;color:#357b49}
 .teacher-subject-status.pending{background:#fff0df;color:#a66c35}
-.teacher-subject-status.review{background:#ffe0e7;color:#ad4162}
+.teacher-subject-status.review{background:#e5edf5;color:#ad4162}
 .teacher-subject-chevron{font-size:25px;color:#b9a9a5;line-height:1}
 @media(max-width:550px){.teacher-subject-student{gap:9px;padding:12px 10px}.teacher-subject-avatar{width:32px;height:32px}.teacher-subject-status{font-size:11px;padding:4px 7px}}
 #app.teacher-mode > section.panel:first-child{display:none}
@@ -369,7 +369,9 @@ input[type=checkbox]{accent-color:#db8d8d}
 </style>
 <style>/* 2.3 editable clay theme */
 .pixel-room{border:0!important;border-radius:22px!important;box-shadow:inset 0 0 16px #b69c7c55,0 5px 12px #8c715522!important}.pixel-room svg{shape-rendering:auto!important}.pixel-room>svg{filter:drop-shadow(0 2px 2px #80634e33)}.pixel-room>svg rect{rx:3px}.pixel-room .pet-emoji{left:38%;top:30%;width:25%;height:62%;filter:drop-shadow(0 3px 2px #76543b44)}.pixel-label{font-family:inherit;letter-spacing:1px}.hw-picker23{background:#e5edf5;border-radius:14px;padding:14px;margin:12px 0}.hw-picker23 select{width:100%;margin-top:6px}.hw-tabs23{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.hw-tabs23 button{flex:1;min-width:65px}.pet-grid23{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}.pet-grid23[hidden]{display:none}.pet-card23{background:white;border:1px solid #e2d9cb;border-radius:18px;padding:16px;min-width:0}.pet-card23 h3{margin:0 0 10px}.tickets23{display:grid;gap:8px;margin:12px 0}.tickets23 div{display:flex;justify-content:space-between;gap:8px;font-size:13px}.teacher-workspace{gap:12px!important}.teacher-workspace-stat .stat-icon{display:none}.teacher-workspace-stat{padding:12px!important}.teacher-workspace-header p,.teacher-workspace-label,.teacher-today-tag{display:none!important}.teacher-workspace-section{margin:0!important}.hw-day,.hw-row{background:white!important;border-color:#e2d9cb!important}.day-head{background:#e5edf5!important;color:#35322e!important}.hw-row h3{font-size:16px}.hw-controls label{font-size:12px}.hw-controls .actions button{padding:7px 12px}.hw-controls .actions .danger{background:white!important;color:#a64f46!important;border-color:#e3c5c0!important}@media(max-width:600px){.hw-row{display:block!important}.hw-controls{width:100%!important;margin-top:10px}.pet-grid23{grid-template-columns:1fr}.v2-nav button{font-size:12px!important}.teacher-workspace-stats{gap:6px!important}}
-</style><style>.hw24{max-width:1000px;margin:auto;display:grid;gap:14px}.hw24-tabs{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:8px}.hw24-tabs button{background:#fff!important;color:#35322e!important;border:1px solid #e4dbce!important;display:grid;gap:4px;justify-items:center;padding:12px 4px;border-radius:14px;min-width:0}.hw24-tabs button.active{background:#dce8f2!important;border-color:#9bb5cb!important}.hw24-tabs strong{font-size:24px}.hw24-tabs span{font-size:13px}.hw24-filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hw24-card{background:#fff;border:1px solid #e8dfd2;border-radius:14px;margin-bottom:10px;overflow:hidden}.hw24-card summary{cursor:pointer;padding:14px;display:flex;align-items:center;gap:10px;list-style:none}.hw24-card summary::-webkit-details-marker{display:none}.hw24-card summary:after{content:'⌄';color:#8b7866;font-size:20px}.hw24-card details[open] summary:after{content:'⌃'}.hw24-summary{flex:1;min-width:0;display:grid;gap:6px;overflow-wrap:anywhere}.hw24-meta{display:flex;justify-content:space-between;gap:8px;color:#647e95;font-size:12px;flex-wrap:wrap}.hw24-summary small{color:#786c60}.hw24-detail{padding:14px;background:#f8f6f1;border-top:1px solid #e8dfd2;overflow-wrap:anywhere}.hw24-detail p{margin:8px 0}.hw24-actions{display:flex;justify-content:flex-end;gap:8px;padding:0 14px 12px}.hw24-actions button{min-height:40px}@media(max-width:480px){.hw24-tabs span{font-size:12px}.hw24-actions button{flex:1}.hw24-card summary{padding:12px}}</style></head>
+</style><style>.hw24{max-width:1000px;margin:auto;display:grid;gap:14px}.hw24-tabs{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:8px}.hw24-tabs button{background:#fff!important;color:#35322e!important;border:1px solid #e4dbce!important;display:grid;gap:4px;justify-items:center;padding:12px 4px;border-radius:14px;min-width:0}.hw24-tabs button.active{background:#dce8f2!important;border-color:#9bb5cb!important}.hw24-tabs strong{font-size:24px}.hw24-tabs span{font-size:13px}.hw24-filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hw24-card{background:#fff;border:1px solid #e8dfd2;border-radius:14px;margin-bottom:10px;overflow:hidden}.hw24-card summary{cursor:pointer;padding:14px;display:flex;align-items:center;gap:10px;list-style:none}.hw24-card summary::-webkit-details-marker{display:none}.hw24-card summary:after{content:'⌄';color:#8b7866;font-size:20px}.hw24-card details[open] summary:after{content:'⌃'}.hw24-summary{flex:1;min-width:0;display:grid;gap:6px;overflow-wrap:anywhere}.hw24-meta{display:flex;justify-content:space-between;gap:8px;color:#647e95;font-size:12px;flex-wrap:wrap}.hw24-summary small{color:#786c60}.hw24-detail{padding:14px;background:#f8f6f1;border-top:1px solid #e8dfd2;overflow-wrap:anywhere}.hw24-detail p{margin:8px 0}.hw24-actions{display:flex;justify-content:flex-end;gap:8px;padding:0 14px 12px}.hw24-actions button{min-height:40px}@media(max-width:480px){.hw24-tabs span{font-size:12px}.hw24-actions button{flex:1}.hw24-card summary{padding:12px}}</style><style>
+.h25{max-width:800px;margin:auto;display:grid;gap:16px;color:#35322e}.h25 h2,.h25 h3,.h25 p{margin:0;color:#35322e}.h25 h2{font-size:clamp(22px,4vw,30px)}.h25 h3{font-size:18px}.h25 small{display:block;color:#746c62;font-size:13px;line-height:1.5}.h25-header,.h25-heading,.h25-row,.h25-today{display:flex;align-items:center;justify-content:space-between;gap:12px}.h25-header>div,.h25-grow{min-width:0;flex:1}.h25-card,.h25-today,.h25-room{background:white;border:1px solid #e6ded1;border-radius:16px;overflow:hidden}.h25-card,.h25-today{padding:16px;display:grid;gap:12px}.h25-today{display:flex;background:#e3edf5}.h25-card.h25-row{display:flex}.h25-room{background:#e3edf5}.h25-room .pixel-room{margin:0 auto;max-width:600px;border:0;border-radius:0}.h25-room-body{padding:16px;display:grid;gap:10px}.h25-track{height:8px;background:white;border-radius:99px;overflow:hidden}.h25-track>div{height:100%;background:#a48260;border-radius:99px}.h25-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.h25-pair>section{min-width:0;overflow-wrap:anywhere}.h25-link{white-space:nowrap;font-size:13px}.h25-task{border-top:1px solid #eee8de;padding:10px 0;overflow-wrap:anywhere}.h25-task b{font-size:14px}.h25-student{display:flex;align-items:center;gap:10px;text-align:left;width:100%;padding:10px 0!important;background:white!important;color:#35322e!important;border:0!important;border-top:1px solid #eee8de!important;border-radius:0!important}.h25-avatar{width:46px;height:46px;flex:none;background:#f1e9dc;border-radius:50%;display:grid;place-items:center}.h25-avatar svg{width:44px;height:44px}.h25-count{font-size:12px;color:#665a50;white-space:nowrap}.h25-progress{background:#f4f6f8;border-radius:10px;padding:12px;display:grid;gap:8px;overflow-wrap:anywhere}.h25-progress p{font-size:14px}.v2-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px}.v2-nav button svg{flex:none}.teacher-mode>section.panel:first-child:has(+ #navShade) #stats{display:none}.h25 button:focus-visible{outline:2px solid #7797b1;outline-offset:2px}@media(max-width:480px){.h25{gap:12px}.h25-card,.h25-today,.h25-room-body{padding:12px}.h25-pair{gap:8px}.h25-count{font-size:11px}.h25-header{flex-wrap:wrap}.h25-link{padding:8px!important}.h25-avatar{width:38px;height:38px}.h25-avatar svg{width:36px;height:36px}}
+</style><style>#returnHomeBtn{display:none!important}.h25-room .pet-emoji{max-width:38%}</style></head>
 <body>
 <div class="shell">
 <header class="site-header">
@@ -955,6 +957,7 @@ async function renderBackup(){
  host.querySelector('#exportCsv').onclick=async e=>{e.target.disabled=true;try{const data=await collect();for(const [kind,items] of Object.entries(data)){if(!Array.isArray(items)||!items.length)continue;const keys=[...new Set(items.flatMap(x=>Object.keys(x)))];const csv='\uFEFF'+[keys.join(','),...items.map(x=>keys.map(k=>csvEscape(typeof x[k]==='object'?JSON.stringify(x[k]):x[k])).join(','))].join('\r\n');downloadData(kind+'_'+today()+'.csv',csv,'text/csv;charset=utf-8')}msg('CSV 已匯出，請查看下載資料夾')}catch(err){msg(err.message,true)}finally{e.target.disabled=false}};
 }
 
+function navIcon25(k){const paths={home:'M3 10l9-7 9 7v10H5V10 M9 20v-7h6v7',homework:'M6 5h12v16H6z M9 3h6v4H9z M9 11h6 M9 15h6',grades:'M4 19V5 M4 19h16 M8 16v-5 M12 16V8 M16 16V4',progress:'M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3z M12 7v14',pet:'M4 10h16v11H4z M3 6h18v4H3z M12 6v15 M12 6C4 6 6 0 10 3l2 3 M12 6c8 0 6-6 2-3z',students:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M2 21v-3a7 7 0 0 1 14 0v3 M17 4a4 4 0 0 1 0 8 M18 15a5 5 0 0 1 4 5'};return `<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]||paths.home}"/></svg>`}
 function render(){
   // 老師端使用全班工作台，不顯示舊版單一學生統計頂欄。
   $("#app").classList.toggle("teacher-mode",isAdmin());
@@ -994,7 +997,7 @@ function render(){
   });
 
   const navItems=isAdmin()?[["home","主頁"],["homework","作業"],["grades","學習"],["pet","獎品"],["students","學生"]]:[["home","主頁"],["homework","作業"],["progress","學習"],["pet","小屋"]];
-  $("#v2Nav").innerHTML=navItems.map(([k,l])=>`<button class="${tab===k?"active":""}" data-v2-tab="${k}">${l}</button>`).join("");
+  $("#v2Nav").innerHTML=navItems.map(([k,l])=>`<button class="${tab===k?"active":""}" data-v2-tab="${k}">${navIcon25(k)}<span>${l}</span></button>`).join("");
   $("#v2Nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.v2Tab;render()});
   if(tab==="lesson"&&isAdmin()){renderLessonEntry();return;}
   if(tab==="announcements"){renderAnnouncements();return;}
@@ -1216,18 +1219,7 @@ function renderPet(){
   loadXpHistory(activeUid());
   if(isAdmin()){loadLotteryWeights().then(w=>{['lotteryDrink','lotteryCash','lotteryHomework'].forEach((id,i)=>{const el=document.getElementById(id);if(el)el.value=Math.round(w[i]*100)})});$('#saveLottery')?.addEventListener('click',async()=>{const a=['lotteryDrink','lotteryCash','lotteryHomework'].map(id=>Number(document.getElementById(id).value));if(a.some(x=>!Number.isFinite(x)||x<0)||a.reduce((n,x)=>n+x,0)!==100){msg('三個機率必須合計 100%',true);return}try{await setDoc(doc(db,'settings','lottery'),{weights:a.map(x=>x/100),updatedAt:serverTimestamp(),teacherId:me.uid});msg('抽獎機率已更新')}catch(e){msg('儲存失敗：'+e.message,true)}})}
   $('#editPet')?.addEventListener('click',()=>{const dialog=document.createElement('div');dialog.className='pet-modal';dialog.innerHTML=`<div class="pet-dialog"><h3>🐾 自訂我的小夥伴</h3><div class="pet-choice-grid">${PET_CHOICES.map(e=>`<button class="pet-choice ${e===petAvatar(p)?'chosen':''}" data-emoji="${e}">${e}</button>`).join('')}</div><label>寵物名字<input id="petNewName" maxlength="12" value="${esc(p.name)}"></label><div class="actions"><button id="savePet">儲存寵物</button><button class="secondary" id="cancelPet">取消</button></div></div>`;document.body.append(dialog);let chosen=petAvatar(p);dialog.querySelectorAll('[data-emoji]').forEach(btn=>btn.onclick=()=>{chosen=btn.dataset.emoji;dialog.querySelectorAll('[data-emoji]').forEach(x=>x.classList.toggle('chosen',x===btn))});dialog.querySelector('#cancelPet').onclick=()=>dialog.remove();dialog.querySelector('#savePet').onclick=async()=>{const name=dialog.querySelector('#petNewName').value.trim();if(!name||name.length>12){msg('名字需為 1～12 字',true);return}try{const ref=doc(db,'pets',activeUid()),snap=await getDoc(ref);if(snap.exists())await updateDoc(ref,{name,emoji:chosen});else await setDoc(ref,{...defaultPet(),name,emoji:chosen});dialog.remove();await loadExtras();renderPet();msg('寵物外觀與名字已儲存！')}catch(e){msg('儲存失敗：'+e.message,true)}}});
-  $('#content').querySelectorAll('[data-feed]').forEach(btn=>btn.onclick=async()=>{btn.disabled=true;const id=btn.dataset.feed,food=btn.dataset.food;let evolved=false;try{await runTransaction(db,async tx=>{const pr=doc(db,'pets',activeUid()),hr=doc(db,'homework',id),hw=await tx.get(hr),ps=await tx.get(pr);if(!hw.exists()||hw.data().studentId!==activeUid()||hw.data().status!=='done')throw Error('老師尚未確認這份作業');if(!ps.exists())throw Error('請先選擇 Emoji 寵物並儲存，再餵食喔！');const old={...defaultPet(),...ps.data()};if((old.fedIds||[]).includes(id))throw Error('已領取這份作業的食物');const next=old.xp+10,ev=evolutionFrom(next,old.evolutions);evolved=ev>old.evolutions;const data={xp:next,evolutions:ev,fedIds:[...old.fedIds,id]};if(ps.exists())tx.update(pr,data);else tx.set(pr,{...old,...data})});await loadExtras();renderPet();feedCelebration(food,evolved);xpCelebration(10,'作業完成獎勵');msg(evolved?'🎊 餵食成功！寵物進化，解鎖禮物抽獎！':'餵食成功！獲得 10 XP 💖')}catch(e){btn.disabled=false;msg('餵食失敗：'+e.message,true)}});
-  $('#content').querySelectorAll('[data-box]').forEach(btn=>btn.onclick=async()=>{
-    const box=Number(btn.dataset.box);
-    if(!confirm('要打開神祕禮物 '+ 'ABC'[box] +' 嗎？每次進化只能抽一次喔！'))return;
-    const buttons=[...$('#content').querySelectorAll('[data-box]')];buttons.forEach(b=>b.disabled=true);
-    try{
-      const bytes=new Uint32Array(3);crypto.getRandomValues(bytes);const weights=await loadLotteryWeights();let prize;
-      await runTransaction(db,async tx=>{const ref=doc(db,'pets',activeUid()),snap=await tx.get(ref),d=snap.data();if(!d||remainingDraws(d)<1)throw Error('目前沒有抽獎次數');const owned=Array.isArray(d.furniture)?d.furniture:[];const available=furnitureCatalog.filter(f=>!owned.includes(f.id));if(!available.length||bytes[0]/4294967296<.25){const u=bytes[2]/4294967296;const key=PRIZE_KEYS[u<weights[0]?0:u<weights[0]+weights[1]?1:2];prize={name:PRIZES[PRIZE_KEYS.indexOf(key)],rarity:'實體獎品'};tx.update(ref,{drawn:Number(d.drawn||0)+1,bag:{...defaultPet().bag,...d.bag,[key]:Number(d.bag?.[key]||0)+1}});return;}const r=bytes[2]/4294967296,rarity=r<.60?'N':r<.90?'R':r<.99?'SR':'SSR';const group=available.filter(f=>f.rarity===rarity),pool=group.length?group:available;prize=pool[bytes[1]%pool.length];tx.update(ref,{drawn:Number(d.drawn||0)+1,furniture:[...owned,prize.id]})});
-      await loadExtras();renderPet();document.querySelector('.gift-grid')?.classList.add('draw-animation');playEvolveSound();msg('恭喜抽中 '+prize.name+' · '+prize.rarity);
-
-    }catch(e){buttons.forEach(b=>b.disabled=false);msg('抽獎失敗：'+(e.message||'請稍後再試')+(e.code==='permission-denied'?'。請老師更新並發布新版 Firestore 規則；舊寵物資料也可能需要相容處理。':'。若網路中斷，請先重新整理檢查背包。'),true)}
-  });
+  bindPetActions25();
   $('#content').querySelectorAll('[data-redeem]').forEach(btn=>btn.onclick=async()=>{const i=Number(btn.dataset.redeem),key=PRIZE_KEYS[i];if(!confirm('確認核銷 '+PRIZES[i]+' 1 張？'))return;try{await runTransaction(db,async tx=>{const ref=doc(db,'pets',activeUid()),snap=await tx.get(ref);const d=snap.data();if(Number(d.bag?.[key]||0)<=Number(d.redeemed?.[key]||0))throw Error('沒有可核銷的獎品');tx.update(ref,{['redeemed.'+key]:Number(d.redeemed?.[key]||0)+1});tx.set(doc(collection(db,'petEvents')),{studentId:activeUid(),type:'redeem',prize:key,teacherId:me.uid,createdAt:serverTimestamp()})});await loadExtras();renderPet();msg('核銷成功！')}catch(e){msg('核銷失敗：'+e.message,true)}});
   $('#adjustXp')?.addEventListener('click',async()=>{const delta=Number($('#xpDelta').value),reason=$('#xpReason').value.trim();if(!Number.isInteger(delta)||delta===0||Math.abs(delta)>100||!reason){msg('請輸入 -100～100 的非零整數與原因',true);return}try{let evolved=false;await runTransaction(db,async tx=>{const ref=doc(db,'pets',activeUid()),snap=await tx.get(ref),old=snap.exists()?{...defaultPet(),...snap.data()}:defaultPet(),xp=Math.max(0,old.xp+delta),evolutions=evolutionFrom(xp,old.evolutions);evolved=evolutions>old.evolutions;const data={xp,evolutions};if(snap.exists())tx.update(ref,data);else tx.set(ref,{...old,...data});tx.set(doc(collection(db,'petEvents')),{studentId:activeUid(),type:'adjust',delta,reason,teacherId:me.uid,createdAt:serverTimestamp()})});await loadExtras();renderPet();if(evolved)evolutionCelebration();msg('已調整 XP 並記錄原因')}catch(e){msg('XP 調整失敗：'+e.message,true)}});
   $('#waivePenalty')?.addEventListener('click',async()=>{const reason=prompt('請填寫免扣 XP 的原因（例如：學生請假）');if(!reason?.trim())return;try{await addDoc(collection(db,'petEvents'),{studentId:activeUid(),type:'waive',reason:reason.trim(),teacherId:me.uid,createdAt:serverTimestamp()});msg('已記錄本週免扣 XP，寵物不會自動扣分')}catch(e){msg('紀錄失敗：'+e.message,true)}});
@@ -1680,95 +1672,40 @@ function renderLessonEntry(){
  $('#lessonCancel').onclick=()=>{tab='home';render()};
  $('#lessonForm').onsubmit=async e=>{e.preventDefault();const ids=[...document.querySelectorAll('[data-lesson-uid]:checked')].map(x=>x.dataset.lessonUid),date=$('#lessonDate').value,c=selectedCurriculum(),title=$('#recordTitle').value.trim(),hw=$('#lessonHomework').value.trim(),due=$('#lessonDue').value;if(!ids.length||!date||(!title&&!hw)|| (hw&&(!due||due<date))){msg('請選擇學生、日期，並填寫課程主題或作業；截止日期不可早於上課日期。',true);return;}const btn=e.target.querySelector('[type=submit]');btn.disabled=true;let committed=false;try{const batch=writeBatch(db),rewards=[];for(const studentId of ids){const status=[...document.querySelectorAll('[data-att-uid]')].find(x=>x.dataset.attUid===studentId).value;if(status!=='skip'){const snap=await getDocs(query(collection(db,'attendance'),where('studentId','==',studentId),where('date','==',date),where('subject','==',c.subject)));const refs=snap.empty?[doc(collection(db,'attendance'))]:snap.docs.map(x=>x.ref);for(const ref of refs){const data={studentId,date,subject:c.subject,status,note:''};if(snap.empty)batch.set(ref,{...data,createdAt:serverTimestamp()});else batch.update(ref,data);if(status==='present')rewards.push([studentId,ref.id]);}}if(title){const ref=doc(db,'progress',lessonKey(studentId,date,c.subject,title));if(!(await getDoc(ref)).exists())batch.set(ref,{...c,studentId,date,title,detail:$('#lessonDetail').value.trim(),completion:Number($('#lessonCompletion').value),next:'',createdAt:serverTimestamp()});}if(hw){const ref=doc(db,'homework',lessonKey(studentId,date,c.subject,hw));if(!(await getDoc(ref)).exists())batch.set(ref,{...c,studentId,date,dueDate:due,title:hw,detail:$('#lessonHomeworkDetail').value.trim(),advice:'',status:'unchecked',done:false,submitted:false,createdAt:serverTimestamp()});}}await batch.commit();committed=true;let failures=0;for(const [uid,id] of rewards){try{await grantTeacherReward(uid,'attendance',id,5,'準時出席')}catch(err){failures++;console.warn(err)}}tab='home';await reload();msg(failures?`課程已儲存，但 ${failures} 筆出席 XP 發放失敗`:`已儲存 ${ids.length} 位學生的課程紀錄`,!!failures);}catch(err){if(!committed)btn.disabled=false;msg(committed?'紀錄已儲存，重新載入失敗，請勿重複提交':'儲存失敗：'+err.message,true);}};
 }
-function renderHome(){
-  if(!isAdmin())setTimeout(deliverPendingRewards,350);
- const date=today(),subject=todaySubject(),weekday=dayName(new Date());
- const allWorks=cache.homework||[],allGrades=cache.grades||[],allLessons=cache.progress||[];
- const recentGrades=[...allGrades].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
- const pendingWorks=allWorks.filter(x=>getStatus(x)!=='done');
- const pendingQuizzes=quizzes.filter(q=>q.released===true&&!quizExpired(q)&&!isPerfect(q,quizResult(q,activeUid())));
- const notices=visibleAnnouncements().slice(0,2);
- const quick=(key,label)=>`<button class="secondary" data-home-tab="${key}">${label}</button>`;
- const announcementBlock=`<section class="home-block"><div class="top"><h3>📢 老師公告</h3>${quick('announcements','查看全部 →')}</div>${notices.length?notices.map(a=>`<div class="home-list-row"><div><b>${a.pinned?'📌 ':''}${esc(a.title)}</b><p class="muted">${esc(a.body||'').slice(0,100)}</p></div>${!isAdmin()&&!(a.readBy||[]).includes(me.uid)?'<span class="pill">未讀</span>':''}</div>`).join(''):'<p class="muted">目前沒有公告 🌷</p>'}</section>`;
- const lesson=allLessons.filter(x=>x.date===date);
- if(isAdmin()){
-  const hw=teacherOverview.homework||[],grades=teacherOverview.grades||[],att=teacherOverview.attendance||[],prog=teacherOverview.progress||[];
-  const submitted=hw.filter(x=>x.submitted===true&&getStatus(x)!=='done');
-  const pending=hw.filter(x=>getStatus(x)!=='done');
-  const studentName=id=>allStudentProfiles.find(s=>s.uid===id)?.name||'學生';
-  // 依上課科目分組；同時修讀數學、生物的學生顯示於「數學、生物」組。
-  const subjectOrder=['理化','數學','生物'];
-  const grouped=new Map();
-  students.forEach(st=>{
-    const subs=[...new Set(studentSubjects(st).filter(Boolean))].sort((a,b)=>{
-      const ia=subjectOrder.indexOf(a),ib=subjectOrder.indexOf(b);
-      return (ia<0?99:ia)-(ib<0?99:ib)||a.localeCompare(b,'zh-Hant');
-    });
-    const group=subs.length?subs.join('、'):'未設定科目';
-    if(!grouped.has(group))grouped.set(group,[]);
-    grouped.get(group).push(st);
-  });
-  const groupKeys=[...grouped.keys()].sort((a,b)=>{
-    const rank=x=>x==='未設定科目'?999:Math.min(...x.split('、').map(z=>{const i=subjectOrder.indexOf(z);return i<0?99:i;}));
-    return rank(a)-rank(b)||a.localeCompare(b,'zh-Hant');
-  });
-  const groups=groupKeys.map(group=>{
-    const rows=grouped.get(group).map(st=>{
-      const ownHw=hw.filter(x=>x.studentId===st.uid);
-      const ownSub=ownHw.filter(x=>x.submitted===true&&getStatus(x)!=='done');
-      const unfinished=ownHw.filter(x=>getStatus(x)!=='done').length;
-      const status=ownSub.length?'待批改':unfinished?'待完成':'正常';
-      return `<button type="button" class="teacher-subject-student" data-select-student="${esc(st.uid)}" aria-label="查看${esc(st.name||'學生')}的詳細資料"><span class="teacher-subject-avatar">👤</span><span class="teacher-subject-info"><strong>${esc(st.name||'學生')}</strong><small>${esc(studentSubjects(st).join('、')||'未設定科目')}${unfinished?`・${unfinished} 份作業未完成`:''}</small></span><span class="teacher-subject-status ${ownSub.length?'review':unfinished?'pending':'ok'}">${status}${ownSub.length?` ${ownSub.length}`:''}</span><span class="teacher-subject-chevron">›</span></button>`;
-    }).join('');
-    return `<div class="teacher-subject-group"><div class="teacher-subject-heading"><h4>📚 ${esc(group)}</h4><span>${grouped.get(group).length} 位學生</span></div><div class="teacher-subject-rows">${rows}</div></div>`;
-  }).join('');
-  const todayClass={3:{name:'理化',icon:'🧪',hint:'星期三固定理化課'},4:{name:'數學',icon:'📐',hint:'星期四固定數學課'},6:{name:'生物',icon:'🌿',hint:'星期六固定生物課'}}[new Date().getDay()];
-  const lessonTitle=todayClass?`今天上 ${todayClass.name} 課`:'今天沒有固定課程';
-  const lessonHint=todayClass?todayClass.hint:'星期三理化・星期四數學・星期六生物';
-  const reviewRows=submitted.slice(0,3).map(w=>`<div class="teacher-review-row"><div><strong>${esc(studentName(w.studentId))} · ${esc(w.subject||'未設定科目')}</strong><p>${esc(w.title||'作業')}｜${getStatus(w)==='correct'?'學生已再次提交訂正':'學生已繳交'}</p></div><div class="teacher-review-actions"><span class="teacher-subject-status review">待批改</span><button type="button" data-review-homework="${esc(w.id)}">批改作業 →</button></div></div>`).join('');
-  $('#content').innerHTML=`<div class="teacher-workspace">
-    <div class="teacher-workspace-header"><div><h2>老師工作台</h2><p>所有學生的學習狀況，一眼掌握</p></div><span class="teacher-workspace-label">全班總覽</span></div>
-    <div class="teacher-workspace-stats"><div class="teacher-workspace-stat"><span class="stat-icon">👥</span><strong>${students.length}</strong><small>學生人數</small></div><div class="teacher-workspace-stat"><span class="stat-icon">📋</span><strong>${submitted.length}</strong><small>待批改</small></div><div class="teacher-workspace-stat"><span class="stat-icon">📖</span><strong>${pending.length}</strong><small>待完成作業</small></div></div>
-    <div class="teacher-today-card"><span class="teacher-today-icon">${todayClass?todayClass.icon:'🗓️'}</span><div class="teacher-today-info"><small>${esc(date)}・星期${weekday}｜今日課程</small><strong>${lessonTitle}</strong><p>${lessonHint}</p></div><span class="teacher-today-tag">每週固定課表</span></div>
-    <button class="lesson-launch" data-home-tab="lesson"><span>＋ 新增課程紀錄<small>出席・進度・作業，一次完成</small></span><span>›</span></button><section class="teacher-workspace-section"><div class="section-head"><h3>待處理事項 ${submitted.length?`<span class="teacher-review-count">${submitted.length} 件</span>`:''}</h3>${quick('homework','查看全部 →')}</div>${reviewRows||'<p class="teacher-workspace-empty">目前沒有待批改的作業 ✨</p>'}</section>
+function bindPetActions25(){
+  $('#content').querySelectorAll('[data-feed]').forEach(btn=>btn.onclick=async()=>{btn.disabled=true;const id=btn.dataset.feed,food=btn.dataset.food;let evolved=false;try{await runTransaction(db,async tx=>{const pr=doc(db,'pets',activeUid()),hr=doc(db,'homework',id),hw=await tx.get(hr),ps=await tx.get(pr);if(!hw.exists()||hw.data().studentId!==activeUid()||hw.data().status!=='done')throw Error('老師尚未確認這份作業');if(!ps.exists())throw Error('請先選擇 Emoji 寵物並儲存，再餵食喔！');const old={...defaultPet(),...ps.data()};if((old.fedIds||[]).includes(id))throw Error('已領取這份作業的食物');const next=old.xp+10,ev=evolutionFrom(next,old.evolutions);evolved=ev>old.evolutions;const data={xp:next,evolutions:ev,fedIds:[...old.fedIds,id]};if(ps.exists())tx.update(pr,data);else tx.set(pr,{...old,...data})});await loadExtras();if(tab==='home')renderHome();else if(tab==='pet')renderPet();feedCelebration(food,evolved);xpCelebration(10,'作業完成獎勵');msg(evolved?'🎊 餵食成功！寵物進化，解鎖禮物抽獎！':'餵食成功！獲得 10 XP 💖')}catch(e){btn.disabled=false;msg('餵食失敗：'+e.message,true)}});
+  $('#content').querySelectorAll('[data-box]').forEach(btn=>btn.onclick=async()=>{
+    const box=Number(btn.dataset.box);
+    if(!confirm('要打開神祕禮物 '+ 'ABC'[box] +' 嗎？每次進化只能抽一次喔！'))return;
+    const buttons=[...$('#content').querySelectorAll('[data-box]')];buttons.forEach(b=>b.disabled=true);
+    try{
+      const bytes=new Uint32Array(3);crypto.getRandomValues(bytes);const weights=await loadLotteryWeights();let prize;
+      await runTransaction(db,async tx=>{const ref=doc(db,'pets',activeUid()),snap=await tx.get(ref),d=snap.data();if(!d||remainingDraws(d)<1)throw Error('目前沒有抽獎次數');const owned=Array.isArray(d.furniture)?d.furniture:[];const available=furnitureCatalog.filter(f=>!owned.includes(f.id));if(!available.length||bytes[0]/4294967296<.25){const u=bytes[2]/4294967296;const key=PRIZE_KEYS[u<weights[0]?0:u<weights[0]+weights[1]?1:2];prize={name:PRIZES[PRIZE_KEYS.indexOf(key)],rarity:'實體獎品'};tx.update(ref,{drawn:Number(d.drawn||0)+1,bag:{...defaultPet().bag,...d.bag,[key]:Number(d.bag?.[key]||0)+1}});return;}const r=bytes[2]/4294967296,rarity=r<.60?'N':r<.90?'R':r<.99?'SR':'SSR';const group=available.filter(f=>f.rarity===rarity),pool=group.length?group:available;prize=pool[bytes[1]%pool.length];tx.update(ref,{drawn:Number(d.drawn||0)+1,furniture:[...owned,prize.id]})});
+      await loadExtras();if(tab==='home')renderHome();else if(tab==='pet')renderPet();document.querySelector('.gift-grid')?.classList.add('draw-animation');playEvolveSound();msg('恭喜抽中 '+prize.name+' · '+prize.rarity);
 
-    <section class="teacher-workspace-section"><div class="section-head"><h3>學生學習概況</h3>${quick('students','學生管理 →')}</div><div class="teacher-subject-overview">${groups||'<p class="teacher-workspace-empty">尚無學生</p>'}</div></section>
-  </div>`;
-  $('#content').querySelectorAll('[data-select-student]').forEach(async b=>{const uid=b.dataset.selectStudent;try{const [ps,ls]=await Promise.all([getDoc(doc(db,'pets',uid)),getDocs(query(collection(db,'progress'),where('studentId','==',uid)))]);const latest=ls.docs.map(x=>x.data()).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))[0];const line=document.createElement('small');line.textContent=`寵物 Lv. ${petLevel(ps.data())} · ${Number(ps.data()?.xp||0)} XP｜上次：${latest?.title||'尚無進度'}`;b.querySelector('.teacher-subject-info').append(line)}catch(e){console.warn(e)}});
-  $('#content').querySelectorAll('[data-select-student]').forEach(b=>b.onclick=async()=>{selected=b.dataset.selectStudent;$('#studentPicker').value=selected;await reload();tab='homework';render()});
-  $('#content').querySelectorAll('[data-review-homework]').forEach(b=>b.onclick=async()=>{const x=hw.find(w=>w.id===b.dataset.reviewHomework);if(!x)return;selected=x.studentId;$('#studentPicker').value=selected;await reload();tab='homework';render()});
+    }catch(e){buttons.forEach(b=>b.disabled=false);msg('抽獎失敗：'+(e.message||'請稍後再試')+(e.code==='permission-denied'?'。請老師更新並發布新版 Firestore 規則；舊寵物資料也可能需要相容處理。':'。若網路中斷，請先重新整理檢查背包。'),true)}
+  });
+}
+function renderHome(){
+ const root=$('#content'),date=today(),weekday=dayName(new Date());
+ const link=(k,t)=>`<button class="secondary h25-link" data-home-tab="${k}">${t} ›</button>`;
+ const latest=xs=>[...xs].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))[0];
+ if(isAdmin()){
+  const hw=teacherOverview.homework||[],prog=teacherOverview.progress||[],review=hw.filter(x=>x.submitted===true&&getStatus(x)!=='done');
+  const groups=new Map();
+  students.forEach(st=>{const k=[...new Set(studentSubjects(st))].sort().join('、')||'未設定科目';if(!groups.has(k))groups.set(k,[]);groups.get(k).push(st)});
+  const subject=todaySubject();
+  root.innerHTML=`<div class="h25"><header class="h25-header"><small>${esc(date)}・星期${esc(weekday)}</small><h2>老師工作台</h2></header><section class="h25-today"><div><small>今日課程</small><h3>${esc(subject||'沒有固定課程')}</h3><small>${subject?students.filter(st=>studentSubjects(st).includes(subject)).length+' 位學生':''}</small></div><button data-home-tab="lesson">＋ 課程登記</button></section><section class="h25-card h25-row"><div><b>待批改作業</b><small>${review.length} 份等待確認</small></div>${link('homework','查看作業')}</section><div class="h25-heading"><h3>學生概況</h3><small>${students.length} 位學生</small></div>${[...groups].map(([k,ss])=>{const shared=new Map();ss.forEach(st=>{const own=prog.filter(x=>x.studentId===st.uid);const bySubject=new Map();[...own].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).forEach(x=>{const sub=x.subject||'課程';if(!bySubject.has(sub))bySubject.set(sub,x)});bySubject.forEach((x,sub)=>{const key=JSON.stringify([sub,x.title||'',x.date||'']);if(!shared.has(key))shared.set(key,{x,sub,names:[]});shared.get(key).names.push(st.name||'學生')})});return `<section class="h25-card"><div class="h25-heading"><b>${esc(k)}</b><small>${ss.length} 位</small></div>${ss.map(st=>{const own=hw.filter(x=>x.studentId===st.uid&&getStatus(x)!=='done');return `<button class="h25-student" data-select-student="${esc(st.uid)}"><span class="h25-avatar" data-pet-avatar>○</span><span class="h25-grow"><b>${esc(st.name||'學生')}</b><small data-pet-info>讀取寵物中…</small></span><span class="h25-count">${own.length} 份未完成</span><span>›</span></button>`}).join('')}<div class="h25-progress"><small>上次課程進度</small>${[...shared.values()].map(({x,sub,names})=>`<p>${esc(sub)}・${esc(x.title||'未命名課程')}<small>${esc(x.date||'')}${names.length===ss.length?'':'・'+esc(names.join('、'))}</small></p>`).join('')||'<p>尚無進度</p>'}</div></section>`}).join('')}</div>`;
+  root.querySelectorAll('[data-select-student]').forEach(b=>{const uid=b.dataset.selectStudent;getDoc(doc(db,'pets',uid)).then(s=>{if(!b.isConnected)return;const p=s.data();b.querySelector('[data-pet-info]').textContent=p?`Lv.${petLevel(p)}・${Number(p.xp||0)} XP`:'尚未建立寵物';if(p)b.querySelector('[data-pet-avatar]').innerHTML=pixelPet(p)}).catch(()=>{b.querySelector('[data-pet-info]').textContent='寵物讀取失敗'});b.onclick=async()=>{selected=uid;$('#studentPicker').value=uid;tab='homework';await reload();render()}});
  }else{
-  const p={...defaultPet(),...(petData||{})},xp=Number(p.xp||0),n=stageCount(p),lower=milestone(n),upper=milestone(n+1),percent=Math.min(100,Math.max(0,100*(xp-lower)/(upper-lower)));
-  const recent=recentGrades[0];
-  const doneQuizzes=quizzes.filter(q=>q.released===true&&quizResult(q,activeUid()));
-  const doneWorks=allWorks.filter(w=>getStatus(w)==='done');
-  const currentLesson=[...allLessons].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))[0];
-  const unread=visibleAnnouncements().filter(a=>!(a.readBy||[]).includes(me.uid)).length;
-  // 只有老師已確認完成、尚未領過食物的作業才會提示寵物餵食。
-  const feedReady=allWorks.filter(w=>getStatus(w)==='done'&&!(p.fedIds||[]).includes(w.id)).length;
-  const dot=(count,label)=>count>0?`<span class="todo-dot" data-count="${count>99?'large':'normal'}" aria-label="${label}：${count} 項" title="${label}：${count} 項">${count>99?'99+':count}</span>`:'';
-  $('#content').innerHTML=`<div class="student-console"><div class="console-head"><span>MY CLAY ROOM</span><span>LV. ${petLevel(p)}</span></div>${pixelRoom(p)}<div class="top"><b>${esc(p.name||'我的寵物')}</b><span>${xp} XP</span></div><div class="home-track"><div style="width:${percent}%"></div></div><small>距離進化 ${Math.max(0,upper-xp)} XP</small><div class="console-actions"><button id="homeFeed" ${feedReady?'':'disabled'}>餵食 (${feedReady})</button><button data-home-tab="homework">作業 (${pendingWorks.length})</button><button data-home-tab="pet">家具／抽獎 (${remainingDraws(p)})</button></div></div>${starterGiftHTML()}
-  <div class="home-stats"><div><b>${pendingWorks.length}</b><small>待完成作業</small></div><div><b>${pendingQuizzes.length}</b><small>待完成測驗</small></div><div><b>${recent?esc(recent.score):'—'}</b><small>最近考試</small></div></div>
-  <div class="student-shortcuts">
-    <button data-home-tab="quizzes">${dot(pendingQuizzes.length,'有未做測驗')}🧪 開始預習 <small>${pendingQuizzes.length} 份待完成</small></button>
-    <button data-home-tab="homework">${dot(pendingWorks.length,'有待處理作業')}📝 我的作業 <small>${pendingWorks.length} 份待處理・${doneWorks.length} 份已完成</small></button>
-    <button data-home-tab="pet">${dot(feedReady,'有食物可以餵食')}🐾 寵物小屋 <small>${feedReady?`${feedReady} 份食物待餵・`:''}${xp} XP</small></button>
-    <button data-home-tab="announcements">${dot(unread,'有未讀公告')}📢 老師公告 <small>${unread} 則未讀</small></button>
-  </div>
-  <section class="home-block home-learning"><div class="top"><h3>📖 目前學習進度</h3>${quick('progress','查看進度 →')}</div>${currentLesson?`<div class="home-list-row"><div><b>${esc(currentLesson.title||currentLesson.subject||'本週課程')}</b><p class="muted">${esc(currentLesson.detail||'持續累積每天的進步！')}</p><p class="muted">${esc(currentLesson.date||'')}</p></div><span class="pill">${esc(currentLesson.subject||'學習中')}</span></div>`:'<p class="muted">老師更新課程後，就會在這裡顯示最新學習進度。</p>'}</section>
-  <section class="home-block"><div class="top"><h3>📋 我的學習任務</h3>${quick('homework','查看作業 →')}</div>
-  ${pendingQuizzes.slice(0,4).map(q=>`<div class="home-list-row"><div><b>🧪 ${esc(q.title)}</b><p class="muted">${(q.questions||[]).length} 題互動測驗・全部答對可領取 +3 XP</p></div><button data-home-quiz="${esc(q.id)}">開始 →</button></div>`).join('')}
-  ${pendingWorks.slice(0,5).map(w=>`<div class="home-list-row"><div><b>📝 ${esc(w.title||'作業')}</b><p class="muted">${esc(w.date||'')}・${esc(statusNames[getStatus(w)]||'待完成')}${(w.dueDate||addDays(w.date||today(),7))<today()?'・⏰ 已逾期':''}</p></div><span class="pill">待完成</span></div>`).join('')}
-  ${!pendingQuizzes.length&&!pendingWorks.length?'<p class="muted">目前沒有待完成任務，做得很棒！✨</p>':''}</section>
-  <section class="home-block"><div class="top"><h3>🎯 我的完成紀錄</h3>${quick('quizzes','查看測驗 →')}</div><div class="student-achievements"><span>🧪 已完成測驗 <b>${doneQuizzes.length}</b> 份</span><span>📝 已完成作業 <b>${doneWorks.length}</b> 份</span><span>🐷 寵物經驗 <b>${xp}</b> XP</span></div></section>
-  ${announcementBlock}
-  <section class="home-block"><div class="top"><h3>📈 最近學習成果</h3>${quick('grades','查看成績 →')}</div>${recent?`<div class="home-list-row"><div><b>${esc(recent.title||'最近考試')}</b><p class="muted">${esc(recent.date||'')}・${esc(recent.subject||'')}</p></div><strong class="home-score">${esc(recent.score)} / 100</strong></div>`:'<p class="muted">還沒有考試紀錄</p>'}</section>
-  <section class="home-block"><div class="top"><h3>💌 今日心情</h3>${quick('diary','寫下今天的心情 →')}</div><p class="muted">今天學會了什麼？來留下一點小紀錄吧！ 🌸</p></section>`;
+  setTimeout(deliverPendingRewards,350);
+  const p={...defaultPet(),...(petData||{})},xp=Number(p.xp||0),n=stageCount(p),lo=milestone(n),hi=milestone(n+1),pct=Math.max(0,Math.min(100,100*(xp-lo)/(hi-lo)));
+  const works=cache.homework||[],ready=works.filter(w=>getStatus(w)==='done'&&!(p.fedIds||[]).includes(w.id)),pending=works.filter(w=>getStatus(w)!=='done'&&!w.submitted).sort((a,b)=>String(hwDue24(a)||'9999').localeCompare(String(hwDue24(b)||'9999'))),waiting=works.filter(w=>getStatus(w)!=='done'&&w.submitted),qs=quizzes.filter(q=>q.released===true&&!quizExpired(q)&&!isPerfect(q,quizResult(q,activeUid()))),recent=latest(cache.grades||[]),lesson=latest(cache.progress||[]),unread=visibleAnnouncements().filter(a=>!(a.readBy||[]).includes(me.uid)).length;
+  root.innerHTML=`<div class="h25"><header class="h25-header"><div><small>${esc(date)}・星期${esc(weekday)}</small><h2>今天也一起加油！</h2></div>${link('announcements','公告'+(unread?' '+unread:''))}</header><section class="h25-room">${pixelRoom(p)}<div class="h25-room-body"><div class="h25-heading"><div><b>${esc(p.name||'我的寵物')}</b><small>Lv.${petLevel(p)}・${xp} XP</small></div><button data-feed="${esc(ready[0]?.id||'')}" data-food="🍎" ${ready.length?'':'disabled'}>餵食 (${ready.length})</button></div><div class="h25-track"><div style="width:${pct}%"></div></div><small>距離下一次進化還差 ${Math.max(0,hi-xp)} XP</small><div class="h25-row"><button class="secondary" data-box="0" ${remainingDraws(p)>0?'':'disabled'}>🎁 抽獎 (${remainingDraws(p)})</button>${link('pet','我的小屋')}</div></div></section>${starterGiftHTML()}<div class="h25-heading"><h3>今日任務</h3><small>${pending.length+qs.length} 項待完成</small></div><section class="h25-card"><div class="h25-row"><div><b>待完成作業</b><small>${pending.length?pending.length+' 份待完成':'目前沒有待完成作業'}${waiting.length?'・'+waiting.length+' 份待確認':''}</small></div>${link('homework','查看')}</div>${pending.slice(0,3).map(w=>`<div class="h25-task"><b>${esc(w.title||'作業')}</b><small>${esc(w.subject||'')}・${esc(hwDue24(w)||'未設定截止日')}${hwDue24(w)&&hwDue24(w)<date?'・已逾期':''}</small></div>`).join('')}<div class="h25-row"><div><b>課前預習</b><small>${qs.length?qs.length+' 份待完成':'目前沒有待完成測驗'}</small></div>${link('quizzes','查看')}</div>${qs.slice(0,3).map(q=>`<div class="h25-task h25-row"><b>${esc(q.title||'測驗')}</b><button data-home-quiz="${esc(q.id)}">開始</button></div>`).join('')}</section><div class="h25-pair"><section class="h25-card"><small>最近考試</small><h3>${recent?esc(recent.score)+' 分':'—'}</h3>${link('grades','成績紀錄')}</section><section class="h25-card"><small>上次學習</small><b>${esc(lesson?.subject||'尚無紀錄')}</b><p>${esc(lesson?.title||'')}</p>${link('progress','學習進度')}</section></div></div>`;
+  bindStarterGift();bindPetActions25();
  }
- bindStarterGift();
- $('#homeFeed')?.addEventListener('click',()=>{tab='pet';render();const b=$('#content').querySelector('[data-feed]');if(b)b.click();});
- $('#content').querySelectorAll('[data-home-tab]').forEach(btn=>btn.onclick=()=>{tab=btn.dataset.homeTab;render()});
- $('#content').querySelectorAll('[data-home-quiz]').forEach(btn=>btn.onclick=()=>{tab='quizzes';render();const q=quizzes.find(x=>x.id===btn.dataset.homeQuiz);if(q)showQuizTake(q)});
+ root.querySelectorAll('[data-home-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.homeTab;render()});
+ root.querySelectorAll('[data-home-quiz]').forEach(b=>b.onclick=()=>{tab='quizzes';render();const q=quizzes.find(x=>x.id===b.dataset.homeQuiz);if(q)showQuizTake(q)});
 }
 
 /* ========= 每日作業 ========= */
