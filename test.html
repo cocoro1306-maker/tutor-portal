@@ -121,11 +121,11 @@ h1{font-size:clamp(25px,5vw,36px);margin:5px 0;color:#6e5547;letter-spacing:1px}
 h2,h3{color:#685247}h2{font-size:1.28rem}
 .top{gap:14px}.muted{color:#9b8b80}
 .panel{background:#fffefa;border:2px solid #f4e8d7;border-radius:25px;box-shadow:0 8px 0 #eadbc638,0 14px 30px #8c725417;padding:20px;margin:17px 0}
-button{border-radius:15px;background:#db8d8d;color:white;font-weight:700;min-height:43px;box-shadow:0 3px 0 #c4777770;transition:transform .12s,background .12s}
+button{border-radius:15px;background:#8ba9c0;color:white;font-weight:700;min-height:43px;box-shadow:0 3px 0 #c4777770;transition:transform .12s,background .12s}
 button:active{transform:translateY(2px)}button.secondary{background:#f5e8d2;color:#795e4e;box-shadow:none}button.danger{background:#c9666b}
 input:not([type=checkbox]),select,textarea{border:2px solid #eee1d1;border-radius:14px;padding:12px;background:#fffefa;min-height:44px}
-input:focus,textarea:focus,select:focus{outline:3px solid #f4d5d8;border-color:#df9c9c}
-input[type=checkbox]{accent-color:#db8d8d}
+input:focus,textarea:focus,select:focus{outline:3px solid #dce8f2;border-color:#9bb5cb}
+input[type=checkbox]{accent-color:#8ba9c0}
 .stat{background:#fff0d5;border:1px solid #f2dfbd;border-radius:19px;padding:16px}
 .stat:nth-child(2){background:#fbe6e8;border-color:#f5d3d8}.stat:nth-child(3){background:#e4f2e4;border-color:#d4e9d7}
 .stat strong{font-size:29px;color:#685247}.item,.hw-day{border:2px solid #f2e8db;border-radius:19px;background:#fffefa;overflow:hidden}
@@ -199,7 +199,7 @@ input[type=checkbox]{accent-color:#db8d8d}
 .mood-art svg{position:absolute;inset:0;width:100%;height:100%}
 .mood-face{position:relative;z-index:1;color:#4b2529;font-size:clamp(18px,5vw,27px);font-weight:900;margin-top:7px;line-height:1}
 .mood-label{font-size:12px;color:#856c6f;font-weight:700;white-space:nowrap}
-.mood-option:has(input:checked){background:#fff0f2;box-shadow:inset 0 0 0 2px #806b55}
+.mood-option:has(input:checked){background:#e3edf5;box-shadow:inset 0 0 0 2px #806b55}
 .mood-option:has(input:checked) .mood-art{transform:translateY(-5px) scale(1.10);filter:drop-shadow(0 5px 0 #d59b9b55)}
 .mood-option:focus-within{outline:3px solid #806b55;outline-offset:2px}
 @media(max-width:390px){.mood-label{font-size:11px}.mood-section{padding:14px 7px}}
@@ -253,7 +253,7 @@ input[type=checkbox]{accent-color:#db8d8d}
 /* 學生首頁：手機優先的快捷入口與學習摘要 */
 .student-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
 .student-shortcuts button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;min-height:80px;padding:15px!important;text-align:left;border-radius:17px!important;background:#fff4ee!important;border:1px solid #f0d9d1!important;color:#806b55!important;font-weight:750}
-.student-shortcuts button:nth-child(3){background:#fff0f4!important}.student-shortcuts button:nth-child(4){background:#fff9e9!important}
+.student-shortcuts button:nth-child(3){background:#e3edf5!important}.student-shortcuts button:nth-child(4){background:#fff9e9!important}
 .student-shortcuts button small{font-weight:400;font-size:12px;color:#9a807b}
 .student-achievements{display:flex;flex-wrap:wrap;gap:8px}
 .student-achievements span{border-radius:12px;background:#fff2ec;border:1px solid #f3e2d9;padding:10px 12px;color:#795e61;font-size:13px}
@@ -300,7 +300,7 @@ input[type=checkbox]{accent-color:#db8d8d}
 .xp-history-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .xp-history-table{width:100%;min-width:480px;border-collapse:collapse;font-size:14px;text-align:left}
 .xp-history-table th,.xp-history-table td{padding:11px 12px;border-bottom:1px solid #eedee3}
-.xp-history-table th{background:#fff0f5;color:#806b55}
+.xp-history-table th{background:#e3edf5;color:#806b55}
 .xp-history-table tbody tr:nth-child(even){background:#fffafb}
 .xp-history-positive{color:#278c63;font-weight:700;white-space:nowrap}
 .xp-history-negative{color:#bb4960;font-weight:700;white-space:nowrap}
@@ -366,6 +366,7 @@ input[type=checkbox]{accent-color:#db8d8d}
 
 /* 2.2 editable theme */
 :root,body{background:#faf6eb!important} .student-console,.teacher-subject-heading,.home-welcome,.v2-nav button.active{background:#dce8f1!important} .student-console{border-color:#b7cbdc;box-shadow:0 4px 0 #b7cbdc} button{background:#8b694d!important;border-color:#8b694d!important} .v2-nav button{background:transparent!important} .v2-nav button.active{background:#dce8f1!important} .teacher-subject-status,.pill,.teacher-today-tag{background:#e5edf5!important;color:#35322e!important} .lesson-form [hidden]{display:none!important} .lesson-steps{display:flex;gap:8px;align-items:center;flex-wrap:wrap} .lesson-steps button{flex:1} .learning-links{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px} .learning-links button{flex:1;min-width:85px} .pixel-room .pet-emoji{transition:transform .2s} .draw-animation{animation:pixel-hop .2s alternate 6} @media(max-width:600px){.shell{padding-bottom:110px!important}.v2-nav button{min-width:0}.lesson-form section{padding:10px}.learning-links button{font-size:13px}}
+input[type=checkbox],input[type=radio]{accent-color:#789bb7!important} #gradeForm27 details .curriculum-box{margin:8px 0} #gradeForm27 details[open]{padding:12px} #rewardTarget27{width:100%}
 </style>
 <style>/* 2.3 editable clay theme */
 .pixel-room{border:0!important;border-radius:22px!important;box-shadow:inset 0 0 16px #b69c7c55,0 5px 12px #8c715522!important}.pixel-room svg{shape-rendering:auto!important}.pixel-room>svg{filter:drop-shadow(0 2px 2px #80634e33)}.pixel-room>svg rect{rx:3px}.pixel-room .pet-emoji{left:38%;top:30%;width:25%;height:62%;filter:drop-shadow(0 3px 2px #76543b44)}.pixel-label{font-family:inherit;letter-spacing:1px}.hw-picker23{background:#e5edf5;border-radius:14px;padding:14px;margin:12px 0}.hw-picker23 select{width:100%;margin-top:6px}.hw-tabs23{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.hw-tabs23 button{flex:1;min-width:65px}.pet-grid23{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}.pet-grid23[hidden]{display:none}.pet-card23{background:white;border:1px solid #e2d9cb;border-radius:18px;padding:16px;min-width:0}.pet-card23 h3{margin:0 0 10px}.tickets23{display:grid;gap:8px;margin:12px 0}.tickets23 div{display:flex;justify-content:space-between;gap:8px;font-size:13px}.teacher-workspace{gap:12px!important}.teacher-workspace-stat .stat-icon{display:none}.teacher-workspace-stat{padding:12px!important}.teacher-workspace-header p,.teacher-workspace-label,.teacher-today-tag{display:none!important}.teacher-workspace-section{margin:0!important}.hw-day,.hw-row{background:white!important;border-color:#e2d9cb!important}.day-head{background:#e5edf5!important;color:#35322e!important}.hw-row h3{font-size:16px}.hw-controls label{font-size:12px}.hw-controls .actions button{padding:7px 12px}.hw-controls .actions .danger{background:white!important;color:#a64f46!important;border-color:#e3c5c0!important}@media(max-width:600px){.hw-row{display:block!important}.hw-controls{width:100%!important;margin-top:10px}.pet-grid23{grid-template-columns:1fr}.v2-nav button{font-size:12px!important}.teacher-workspace-stats{gap:6px!important}}
@@ -669,7 +670,7 @@ function curriculumSelectorHTML(existing={}){
 
   return `
     <div class="curriculum-box full">
-      <h3>📚 選擇科目與章節 <small style="font-size:12px;color:#9b5875">新版｜章節可複選</small></h3>
+      <h3>📚 選擇科目與章節 <small style="font-size:12px;color:#647e95">新版｜章節可複選</small></h3>
       <p class="muted" style="margin:3px 0 12px">直接勾選今天教過的所有章節與小節，不必逐筆新增。</p>
 
       <div class="formgrid">
@@ -979,6 +980,20 @@ async function saveGrade26(uid,data){
  if(pts)try{await grantTeacherReward(uid,'grades',id,pts,`考試 ${data.score} 分達標`)}catch(e){console.warn(e);return '成績已存，XP 發放失敗，可在成績紀錄補發：'+e.message;}
  return '';
 }
+
+function renderGradeEntry27(){
+ const host=$('#gradeEntry'),uid=activeUid(),st=students.find(x=>x.uid===uid);if(!host||!st)return;
+ const subs=studentSubjects(st);host.innerHTML=`<form id="gradeForm27" class="formgrid"><p class="full">登記對象：<b>${esc(st.name)}</b></p><label>科目<select name="subject">${(subs.length?subs:SUBJECT_OPTIONS).map(x=>`<option>${esc(x)}</option>`).join('')}</select></label><label>考試名稱<input name="title" required></label><label>日期<input name="date" type="date" required value="${today()}"></label><label>分數<input name="score" type="number" min="0" max="100" step="any" required></label><details class="full progress26"><summary>考試範圍及備註（選填）</summary>${curriculumSelectorHTML({subject:subs[0]||'理化'})}<label>備註<textarea name="detail"></textarea></label></details><button type="submit">確認登記</button><p class="full" role="status" data-status></p></form>`;
+ const f=$('#gradeForm27');setupCurriculumSelector({subject:subs[0]||'理化'});const c=$('#currSubject');c.closest('label').hidden=true;const main=f.querySelector('select[name=subject]');main.onchange=()=>{c.value=main.value;c.dispatchEvent(new Event('change'))};c.value=main.value;c.dispatchEvent(new Event('change'));
+ f.onsubmit=async e=>{e.preventDefault();const btn=f.querySelector('[type=submit]'),out=f.querySelector('[data-status]');btn.disabled=true;try{const data={...selectedCurriculum(),subject:main.value,title:f.elements.title.value.trim(),date:f.elements.date.value,score:Number(f.elements.score.value),detail:f.elements.detail.value.trim()};const warning=await saveGrade26(uid,data);await reload();msg(warning||'成績已登記',!!warning)}catch(err){out.textContent=err.message;btn.disabled=false}};
+}
+function renderRewardTools27(){
+ const host=$('#xpPanel27'),sim=$('#simPanel27');if(!host||!sim||!isAdmin())return;
+ host.innerHTML=`<h3>XP 與測試資格管理</h3><label>選擇學生<select id="rewardTarget27"><option value="">請選擇學生</option>${students.map(st=>`<option value="${esc(st.uid)}">${esc(st.name)}</option>`).join('')}</select></label><div id="rewardDetails27"></div>`;
+ const picker=$('#rewardTarget27'),details=$('#rewardDetails27');picker.onchange=async()=>{const uid=picker.value,st=students.find(x=>x.uid===uid);details.textContent='';if(!st)return;details.textContent='載入中…';try{const snap=await getDoc(doc(db,'pets',uid));if(picker.value!==uid)return;if(!snap.exists()){details.textContent='尚未建立寵物';return}const p=snap.data();details.innerHTML=`<p><b>${esc(st.name)}</b> · ${Number(p.xp||0)} XP · 可抽 ${remainingDraws(p)} 次</p><div class="actions"><button data-adjust>調整 XP</button><button data-credit class="secondary">發放測試資格 +1</button><button data-waive class="secondary">免扣 XP</button></div><p data-result role="status"></p>`;details.querySelector('[data-adjust]').onclick=()=>openXpAdjust231(st,p);details.querySelector('[data-credit]').onclick=async e=>{if(!confirm(`發放 ${st.name} 一次正式可用的測試抽獎資格？可能抽到實體獎券。`))return;const b=e.target;b.disabled=true;try{const er=doc(collection(db,'petEvents'));await runTransaction(db,async tx=>{const ref=doc(db,'pets',uid),snap=await tx.get(ref);if(!snap.exists())throw Error('尚未建立寵物');tx.update(ref,{testDrawCredits:Number(snap.data().testDrawCredits||0)+1});tx.set(er,{studentId:uid,type:'testDraw',delta:0,reason:'老師發放測試抽獎資格 +1',teacherId:me.uid,createdAt:serverTimestamp()})});await picker.onchange();msg('已發放測試資格')}catch(err){details.querySelector('[data-result]').textContent=err.message;b.disabled=false}};details.querySelector('[data-waive]').onclick=async()=>{const reason=prompt('免扣 XP 原因');if(!reason?.trim())return;try{await addDoc(collection(db,'petEvents'),{studentId:uid,type:'waive',reason:reason.trim(),teacherId:me.uid,createdAt:serverTimestamp()});msg('已記錄免扣 XP')}catch(err){msg(err.message,true)}}}catch(err){if(picker.value===uid)details.textContent=err.message}};
+ sim.innerHTML=`<h3>家具抽獎模擬器</h3><p>僅模擬家具稀有度，不寫入資料庫。</p><div class="formgrid">${['N','R','SR','SSR'].map((r,i)=>`<label>${r} %<input type="number" min="0" max="100" value="${[60,30,9,1][i]}" data-weight27></label>`).join('')}</div><div class="actions"><button data-sim27="1">模擬一次</button><button data-sim27="100">模擬 100 次</button></div><p data-sim-result role="status"></p>`;sim.querySelectorAll('[data-sim27]').forEach(b=>b.onclick=()=>{const w=[...sim.querySelectorAll('[data-weight27]')].map(x=>Number(x.value)),out=sim.querySelector('[data-sim-result]');if(w.some(x=>!Number.isFinite(x)||x<0)||w.reduce((a,b)=>a+b,0)!==100){out.textContent='機率總和須為 100%';return}const counts=[0,0,0,0],rarities=['N','R','SR','SSR'];let prize;for(let i=0;i<Number(b.dataset.sim27);i++){let r=Math.random()*100,k=0;while(k<3&&r>=w[k])r-=w[k++];counts[k]++;const pool=furnitureCatalog.filter(x=>x.rarity===rarities[k]);prize=pool[Math.floor(Math.random()*pool.length)]}out.textContent=Number(b.dataset.sim27)===1?`${prize.name} · ${prize.rarity}`:rarities.map((r,i)=>`${r}: ${counts[i]}`).join(' · ')});
+}
+
 function renderLearning26(){
  const root=$('#content');
  if(learningMode26==='batch'){
@@ -1093,7 +1108,7 @@ const petAvatar=x=>PET_CHOICES.includes(x?.emoji)?x.emoji:"🐱";
 const defaultPet=()=>({name:"小豆",emoji:"🐱",xp:0,evolutions:0,fedIds:[],drawn:0,pendingBox:-1,bag:{drink50:0,cash100:0,homeworkPass:0},redeemed:{drink50:0,cash100:0,homeworkPass:0}});
 const evolutionFrom=(xp,previous=0)=>{let n=previous;while(n<EVO_MAX&&xp>=milestone(n+1))n++;return n;};
 const petNext=(x)=>milestone(stageCount(x)+1);
-const remainingDraws=p=>Math.max(0,stageCount(p)-Number(p.drawn||0));
+const remainingDraws=p=>Math.max(0,Math.max(stageCount(p),Math.floor(Number(p.xp||0)/50))+Number(p.testDrawCredits||0)-Number(p.drawn||0));
 function playEvolveSound(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C();[523,659,784,1047,1319].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+i*.13;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.13,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.23)});setTimeout(()=>c.close(),1600)}catch(e){}}
 function evolutionCelebration(){playEvolveSound();const box=document.createElement('div');box.className='evo-overlay';box.innerHTML='<div class="evo-popup">🎊 進化成功！<div style="font-size:86px">'+petAvatar(petData)+'</div><small>寵物變大了！解鎖一次禮物盒抽獎 🎁</small></div>';document.body.append(box);for(let i=0;i<38;i++){const c=document.createElement('span');c.className='evo-confetti';c.textContent=['🌟','💗','🎉','✨','🌸'][i%5];c.style.left=Math.random()*100+'%';c.style.animationDelay=Math.random()*.5+'s';box.append(c)}setTimeout(()=>box.remove(),2400)}
 function feedCelebration(food='🍎',evolved=false){playFeedSound();const pet=$('.pet-emoji'),stage=$('.pet-stage');pet?.classList.add('celebrate');stage?.classList.add('sparkle');if(stage){const flying=document.createElement('span');flying.className='food-fly';flying.textContent=food;stage.append(flying);setTimeout(()=>flying.remove(),1100)}const fx=document.createElement('div');fx.className='feed-fx';document.body.append(fx);['💖','✨','⭐','🍓','💛','🌸','✨','🎉'].forEach((icon,i)=>{const span=document.createElement('span');span.textContent=icon;const angle=i*Math.PI*2/8;span.style.setProperty('--dx',Math.round(Math.cos(angle)*130)+'px');span.style.setProperty('--dy',Math.round(Math.sin(angle)*155)+'px');fx.append(span)});setTimeout(()=>{fx.remove();pet?.classList.remove('celebrate');stage?.classList.remove('sparkle')},1400);if(evolved)setTimeout(evolutionCelebration,850)}
@@ -1236,21 +1251,22 @@ function renderPet(){
   const ready=(cache.homework||[]).filter(w=>getStatus(w)==='done'&&!(p.fedIds||[]).includes(w.id));
   const bag={...defaultPet().bag,...p.bag},redeemed={...defaultPet().redeemed,...p.redeemed};
   const pending=Number(p.pendingBox??-1); // 舊版待開獎紀錄會在新抽獎時一併清除
-  $('#content').innerHTML=`<h2>🐾 我的寵物小屋</h2><p class="muted">每週上課由老師檢查作業，確認完成才獲得食物。每份作業僅能餵食一次；忘記餵食不扣分。</p>
+  $('#content').innerHTML=`<h2>${isAdmin()?'獎勵管理':'🐾 我的寵物小屋'}</h2>${teacherStudentChooser('目前查看的學生')}<p class="muted">每週上課由老師檢查作業，確認完成才獲得食物。每份作業僅能餵食一次；忘記餵食不扣分。</p>
   <div class="pet-stage"><div class="pixel-label">MY CLAY ROOM</div>${pixelRoom(p)}<div class="pet-name">${esc(p.name)} ♡</div>
   <p>Lv. ${petLevel(p)} ・ ${xp} XP ・ ${n>=4?'成熟期':n>=1?'成長期':'幼年期'}</p>
-  <div class="pet-bar"><div class="pet-fill" style="width:${progress}%"></div></div><p class="muted">距離下一次進化還需 ${Math.max(0,upper-xp)} XP · 進化後寵物會變大，並獲得抽獎機會</p>
+  <div class="pet-bar"><div class="pet-fill" style="width:${progress}%"></div></div><p class="muted">距離下一次進化還需 ${Math.max(0,upper-xp)} XP · 進化後寵物會變大；每 50 XP 解鎖抽獎</p>
   ${!isAdmin()?`<button id="editPet" class="secondary">✏️ 選擇寵物／幫寵物取名</button>`:''}</div>
   ${starterGiftHTML()}
   <h3>🍱 餵食時間</h3><p class="muted">老師把作業狀態改為「已完成」後，這裡就會出現食物；每份作業可領 +10 XP 一次。</p>${ready.length?`<div class="pet-feed-list">${ready.map((w,i)=>`<div class="pet-feed-row"><span>${PET_FOODS[i%4]} ${esc(w.title||w.subject||'完成的作業')}</span>${isAdmin()?'<span class="muted">學生可自行餵食</span>':`<button data-feed="${esc(w.id)}" data-food="${PET_FOODS[i%4]}">餵食 ＋10 XP</button>`}</div>`).join('')}</div>`:'<div class="empty">🌷 目前沒有待領取的食物。老師確認作業完成後就會出現！</div>'}
-  ${furniturePanel(p)}<section class="reward-card"><h3>🎁 家具抽獎機</h3><p class="muted">每次進化可以抽一次！選一個喜歡的禮物盒，立即揭曉驚喜獎品 ♡</p>
+  ${furniturePanel(p)}<section class="reward-card"><h3>🎁 家具抽獎機</h3><p class="muted">每累積 50 XP 可抽一次！選一個喜歡的禮物盒，立即揭曉驚喜獎品 ♡</p>
   <p class="pill">可抽獎次數：${remainingDraws(p)}</p>
   <div class="gift-grid">${[0,1,2].map(i=>`<button class="gift-box" data-box="${i}" ${isAdmin()||remainingDraws(p)<1?'disabled':''}>🎁<small>神祕禮物 ${'ABC'[i]}</small></button>`).join('')}</div>
-  <p class="muted">${remainingDraws(p)>0?'恭喜進化！點擊禮物盒就能立即開獎！':'下次進化就有新的抽獎機會。'}</p>
+  <p class="muted">${remainingDraws(p)>0?'已有抽獎資格！點擊禮物盒就能立即開獎！':'累積更多 XP 即可解鎖抽獎。'}</p>
   </section>
   <section class="reward-card"><h3>🎒 我的獎品背包</h3>${PRIZES.map((name,i)=>`<div class="bag-row"><span>${name}</span><b>可用 ${Math.max(0,(bag[PRIZE_KEYS[i]]||0)-(redeemed[PRIZE_KEYS[i]]||0))} 張</b>${isAdmin()?`<button class="secondary" data-redeem="${i}" ${bag[PRIZE_KEYS[i]]<=redeemed[PRIZE_KEYS[i]]?'disabled':''}>核銷 1 張</button>`:''}</div>`).join('')}<p class="muted">獎品可累積，兌換或使用作業減免券時由老師核銷。免費版抽獎在學生裝置進行，不能保證防竄改。</p></section>
   <section class="reward-card"><h3>📒 經驗值獲得紀錄</h3><p class="muted">記錄每次獲得或調整 XP 的原因，方便學生回顧、老師核對。</p><div id="xpHistoryRecords"><p class="muted">正在載入經驗紀錄…</p></div></section>
-  ${isAdmin()?`<section class="reward-card"><h3>🎲 抽獎機率設定</h3><p class="muted">免費前端抽獎，機率可調整，但無法保證防竄改。</p><div class="formgrid"><label>飲料券 %<input id="lotteryDrink" type="number" min="0" max="100" value="60"></label><label>現金券 %<input id="lotteryCash" type="number" min="0" max="100" value="10"></label><label>作業減免券 %<input id="lotteryHomework" type="number" min="0" max="100" value="30"></label></div><button id="saveLottery">儲存機率</button></section><section class="reward-card"><h3>🧑‍🏫 老師 XP 結算／獎懲</h3><p class="muted">每週檢查作業後，可視情況加分、扣分或免扣分；每次調整都有紀錄。請先在「作業管理」標記完成，學生才會拿到食物。</p><div class="formgrid"><label>XP 調整（可填負數）<input id="xpDelta" type="number" min="-100" max="100" value="5"></label><label>調整原因<input id="xpReason" maxlength="120" placeholder="例如：本週表現優秀" required></label></div><div class="actions"><button id="adjustXp">儲存 XP 調整</button><button class="secondary" id="waivePenalty">本週免扣 XP（留下紀錄）</button></div></section>`:''}`;
+  ${isAdmin()?`<section class="reward-card"><h3>🎲 抽獎機率設定</h3><p class="muted">免費前端抽獎，機率可調整，但無法保證防竄改。</p><div class="formgrid"><label>飲料券 %<input id="lotteryDrink" type="number" min="0" max="100" value="60"></label><label>現金券 %<input id="lotteryCash" type="number" min="0" max="100" value="10"></label><label>作業減免券 %<input id="lotteryHomework" type="number" min="0" max="100" value="30"></label></div><button id="saveLottery">儲存機率</button></section><section class="reward-card" id="xpPanel27"></section><section class="reward-card" id="simPanel27"></section>`:''}`;
+  wireTeacherStudentChooser();
   bindStarterGift();
   document.querySelectorAll('[data-furniture]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{const uid=activeUid(),f=furnitureCatalog.find(x=>x.id===b.dataset.furniture);await runTransaction(db,async tx=>{const ref=doc(db,'pets',uid),snap=await tx.get(ref),d=snap.data();if(!d?.furniture?.includes(f.id))throw Error('尚未擁有');tx.update(ref,{room:{...(d.room||{}),[f.slot]:f.id}})});await loadExtras();renderPet()}catch(e){b.disabled=false;msg(e.message,true)}});
   loadXpHistory(activeUid());
@@ -1258,6 +1274,7 @@ function renderPet(){
   $('#editPet')?.addEventListener('click',()=>{const dialog=document.createElement('div');dialog.className='pet-modal';dialog.innerHTML=`<div class="pet-dialog"><h3>🐾 自訂我的小夥伴</h3><div class="pet-choice-grid">${PET_CHOICES.map(e=>`<button class="pet-choice ${e===petAvatar(p)?'chosen':''}" data-emoji="${e}">${e}</button>`).join('')}</div><label>寵物名字<input id="petNewName" maxlength="12" value="${esc(p.name)}"></label><div class="actions"><button id="savePet">儲存寵物</button><button class="secondary" id="cancelPet">取消</button></div></div>`;document.body.append(dialog);let chosen=petAvatar(p);dialog.querySelectorAll('[data-emoji]').forEach(btn=>btn.onclick=()=>{chosen=btn.dataset.emoji;dialog.querySelectorAll('[data-emoji]').forEach(x=>x.classList.toggle('chosen',x===btn))});dialog.querySelector('#cancelPet').onclick=()=>dialog.remove();dialog.querySelector('#savePet').onclick=async()=>{const name=dialog.querySelector('#petNewName').value.trim();if(!name||name.length>12){msg('名字需為 1～12 字',true);return}try{const ref=doc(db,'pets',activeUid()),snap=await getDoc(ref);if(snap.exists())await updateDoc(ref,{name,emoji:chosen});else await setDoc(ref,{...defaultPet(),name,emoji:chosen});dialog.remove();await loadExtras();renderPet();msg('寵物外觀與名字已儲存！')}catch(e){msg('儲存失敗：'+e.message,true)}}});
   bindPetActions25();
   $('#content').querySelectorAll('[data-redeem]').forEach(btn=>btn.onclick=async()=>{const i=Number(btn.dataset.redeem),key=PRIZE_KEYS[i];if(!confirm('確認核銷 '+PRIZES[i]+' 1 張？'))return;try{await runTransaction(db,async tx=>{const ref=doc(db,'pets',activeUid()),snap=await tx.get(ref);const d=snap.data();if(Number(d.bag?.[key]||0)<=Number(d.redeemed?.[key]||0))throw Error('沒有可核銷的獎品');tx.update(ref,{['redeemed.'+key]:Number(d.redeemed?.[key]||0)+1});tx.set(doc(collection(db,'petEvents')),{studentId:activeUid(),type:'redeem',prize:key,teacherId:me.uid,createdAt:serverTimestamp()})});await loadExtras();renderPet();msg('核銷成功！')}catch(e){msg('核銷失敗：'+e.message,true)}});
+  if(isAdmin())renderRewardTools27();
   $('#adjustXp')?.addEventListener('click',async()=>{const delta=Number($('#xpDelta').value),reason=$('#xpReason').value.trim();if(!Number.isInteger(delta)||delta===0||Math.abs(delta)>100||!reason){msg('請輸入 -100～100 的非零整數與原因',true);return}try{let evolved=false;await runTransaction(db,async tx=>{const ref=doc(db,'pets',activeUid()),snap=await tx.get(ref),old=snap.exists()?{...defaultPet(),...snap.data()}:defaultPet(),xp=Math.max(0,old.xp+delta),evolutions=evolutionFrom(xp,old.evolutions);evolved=evolutions>old.evolutions;const data={xp,evolutions};if(snap.exists())tx.update(ref,data);else tx.set(ref,{...old,...data});tx.set(doc(collection(db,'petEvents')),{studentId:activeUid(),type:'adjust',delta,reason,teacherId:me.uid,createdAt:serverTimestamp()})});await loadExtras();renderPet();if(evolved)evolutionCelebration();msg('已調整 XP 並記錄原因')}catch(e){msg('XP 調整失敗：'+e.message,true)}});
   $('#waivePenalty')?.addEventListener('click',async()=>{const reason=prompt('請填寫免扣 XP 的原因（例如：學生請假）');if(!reason?.trim())return;try{await addDoc(collection(db,'petEvents'),{studentId:activeUid(),type:'waive',reason:reason.trim(),teacherId:me.uid,createdAt:serverTimestamp()});msg('已記錄本週免扣 XP，寵物不會自動扣分')}catch(e){msg('紀錄失敗：'+e.message,true)}});
 }
@@ -1713,7 +1730,7 @@ function bindPetActions25(){
   $('#content').querySelectorAll('[data-feed]').forEach(btn=>btn.onclick=async()=>{btn.disabled=true;const id=btn.dataset.feed,food=btn.dataset.food;let evolved=false;try{await runTransaction(db,async tx=>{const pr=doc(db,'pets',activeUid()),hr=doc(db,'homework',id),hw=await tx.get(hr),ps=await tx.get(pr);if(!hw.exists()||hw.data().studentId!==activeUid()||hw.data().status!=='done')throw Error('老師尚未確認這份作業');if(!ps.exists())throw Error('請先選擇 Emoji 寵物並儲存，再餵食喔！');const old={...defaultPet(),...ps.data()};if((old.fedIds||[]).includes(id))throw Error('已領取這份作業的食物');const next=old.xp+10,ev=evolutionFrom(next,old.evolutions);evolved=ev>old.evolutions;const data={xp:next,evolutions:ev,fedIds:[...old.fedIds,id]};if(ps.exists())tx.update(pr,data);else tx.set(pr,{...old,...data})});await loadExtras();if(tab==='home')renderHome();else if(tab==='pet')renderPet();feedCelebration(food,evolved);xpCelebration(10,'作業完成獎勵');msg(evolved?'🎊 餵食成功！寵物進化，解鎖禮物抽獎！':'餵食成功！獲得 10 XP 💖')}catch(e){btn.disabled=false;msg('餵食失敗：'+e.message,true)}});
   $('#content').querySelectorAll('[data-box]').forEach(btn=>btn.onclick=async()=>{
     const box=Number(btn.dataset.box);
-    if(!confirm('要打開神祕禮物 '+ 'ABC'[box] +' 嗎？每次進化只能抽一次喔！'))return;
+    if(!confirm('要打開神祕禮物 '+ 'ABC'[box] +' 嗎？每 50 XP 可抽一次喔！'))return;
     const buttons=[...$('#content').querySelectorAll('[data-box]')];buttons.forEach(b=>b.disabled=true);
     try{
       const bytes=new Uint32Array(3);crypto.getRandomValues(bytes);const weights=await loadLotteryWeights();let prize;
@@ -2459,7 +2476,8 @@ function renderGrades(){
       : (arr.length?`<div class="student-grade-scroll"><table class="student-grade-table"><thead><tr><th>日期</th><th>科目</th><th>考試名稱</th><th>分數</th></tr></thead><tbody>${[...arr].reverse().map(x=>`<tr><td>${esc(x.date||"—")}</td><td>${esc(x.subject||"未分類")}</td><td>${esc(x.title||"未命名考試")}</td><td><strong class="student-grade-score">${esc(x.score)} 分</strong></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">目前還沒有考試成績</div>')}</div></section>`;
   wireTeacherStudentChooser();
   if(isAdmin()){
-    editStandard("grades",null,{},"#gradeEntry");
+    const records=$("#records");for(const item of [...records.children]){if(!item.classList.contains("item"))continue;const d=document.createElement("details"),sum=document.createElement("summary");d.className="progress26";sum.textContent=item.querySelector("strong")?.textContent||item.querySelector("h3")?.textContent||"成績詳情";item.before(d);d.append(sum,item);if(d.nextElementSibling?.classList.contains("actions"))d.append(d.nextElementSibling);}
+    renderGradeEntry27();
     $("#toggleGradeForm").onclick=()=>{
       const hidden=$("#gradeEntry").classList.toggle("hide");
       $("#toggleGradeForm").textContent=hidden?"＋ 登記考試成績":"收合輸入區";
@@ -2486,10 +2504,10 @@ function openXpAdjust231(st,p){
  if(!isAdmin()||!students.some(x=>x.uid===st.uid))return;
  const uid=st.uid, modal=document.createElement('div');modal.className='pet-modal';
  const need=stageCount(p)<EVO_MAX?Math.max(0,petNext(p)-Number(p.xp||0)):0;
- modal.innerHTML=`<div class="pet-dialog"><h3>調整 ${esc(st.name||'學生')} 的 XP</h3><p>目前 ${Number(p.xp||0)} XP · 可抽獎 ${remainingDraws(p)} 次</p><p>下一次進化尚需 ${need} XP</p><form><label>增減 XP<input name="delta" type="number" min="-100" max="100" step="1" required value="${Math.min(100,need||10)}"></label><label>原因<input name="reason" maxlength="120" required value="家具抽獎測試"></label><p class="muted">增加 XP 可能永久解鎖抽獎資格；扣回 XP 不會撤銷進化或獎品。</p><p data-result role="status"></p><div class="actions"><button type="submit">確認調整</button><button type="button" class="secondary" data-close>取消</button></div></form></div>`;
- document.body.append(modal);const form=modal.querySelector('form'),submit=form.querySelector('[type=submit]'),close=form.querySelector('[data-close]'),result=form.querySelector('[data-result]');close.onclick=()=>modal.remove();
+ modal.innerHTML=`<div class="pet-dialog"><h3>調整 ${esc(st.name||'學生')} 的 XP</h3><p>目前 ${Number(p.xp||0)} XP · 可抽獎 ${remainingDraws(p)} 次</p><p>下一次進化尚需 ${need} XP</p><form><label>增減 XP<input name="delta" type="number" min="-100" max="100" step="1" required value="${Math.min(100,need||10)}"></label><label>原因<input name="reason" maxlength="120" required value="家具抽獎測試"></label><p class="muted">扣回 XP 可能減少未使用的抽獎資格，但不會撤銷已獲得的獎品。</p><p data-preview27></p><p data-result role="status"></p><div class="actions"><button type="submit">確認調整</button><button type="button" class="secondary" data-close>取消</button></div></form></div>`;
+ document.body.append(modal);const form=modal.querySelector('form'),submit=form.querySelector('[type=submit]'),close=form.querySelector('[data-close]'),result=form.querySelector('[data-result]');close.onclick=()=>modal.remove();const preview=()=>{const next=Math.max(0,Number(p.xp||0)+Number(form.elements.delta.value||0));modal.querySelector('[data-preview27]').textContent=`調整後：${next} XP · 可抽獎 ${remainingDraws({...p,xp:next})} 次`;};form.elements.delta.oninput=preview;preview();
  form.onsubmit=async e=>{e.preventDefault();if(submit.disabled||!isAdmin())return;const delta=Number(form.elements.delta.value),reason=form.elements.reason.value.trim();if(!Number.isInteger(delta)||!delta||Math.abs(delta)>100||!reason){result.textContent='請輸入非零整數（-100～100）及原因';return;}if(!confirm(`確認調整 ${st.name||'學生'} ${delta>0?'+':''}${delta} XP？`))return;submit.disabled=close.disabled=true;
- try{const eventRef=doc(collection(db,'petEvents'));let actual=0;await runTransaction(db,async tx=>{const ref=doc(db,'pets',uid),snap=await tx.get(ref);if(!snap.exists())throw Error('學生尚未建立寵物');const old=snap.data(),before=Number(old.xp||0),xp=Math.max(0,before+delta);actual=xp-before;if(!actual)throw Error('XP 已為 0');tx.update(ref,{xp,evolutions:evolutionFrom(xp,stageCount(old))});tx.set(eventRef,{studentId:uid,type:'adjust',delta:actual,reason,teacherId:me.uid,createdAt:serverTimestamp()});});modal.remove();if(activeUid()===uid){try{await loadExtras()}catch(e){console.warn(e)}}if($('#petCards23'))renderStudentManagement();msg('已儲存 XP 調整：'+actual+' XP');}catch(e){result.textContent='調整失敗：'+e.message;submit.disabled=close.disabled=false;}};
+ try{const eventRef=doc(collection(db,'petEvents'));let actual=0;await runTransaction(db,async tx=>{const ref=doc(db,'pets',uid),snap=await tx.get(ref);if(!snap.exists())throw Error('學生尚未建立寵物');const old=snap.data(),before=Number(old.xp||0),xp=Math.max(0,before+delta);actual=xp-before;if(!actual)throw Error('XP 已為 0');tx.update(ref,{xp,evolutions:evolutionFrom(xp,stageCount(old))});tx.set(eventRef,{studentId:uid,type:'adjust',delta:actual,reason,teacherId:me.uid,createdAt:serverTimestamp()});});modal.remove();if(activeUid()===uid){try{await loadExtras()}catch(e){console.warn(e)}}if($('#petCards23'))renderStudentManagement();else if(tab==='pet')renderPet();msg('已儲存 XP 調整：'+actual+' XP');}catch(e){result.textContent='調整失敗：'+e.message;submit.disabled=close.disabled=false;}};
 }
 async function fillPetCards23(){
  const host=$('#petCards23');if(!host)return;
