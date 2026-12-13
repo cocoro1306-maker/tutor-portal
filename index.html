@@ -378,6 +378,9 @@ input[type=checkbox],input[type=radio]{accent-color:#789bb7!important} #gradeFor
 .notice31-host{position:relative!important}.notice31{position:absolute;top:3px;right:3px;z-index:3;min-width:19px;height:19px;padding:0 4px;box-sizing:border-box;border:1.5px solid white;border-radius:99px;background:#d92d38!important;color:white!important;font:700 11px/16px system-ui!important;text-align:center;pointer-events:none;display:inline-block!important;white-space:nowrap}.notice31-host:has(>.notice31){padding-right:max(25px,1.5em)}.hw24-summary.notice31-host{padding-right:26px}.notice31-inline{position:static;margin-left:8px;vertical-align:middle}.notice31-host:disabled .notice31{opacity:1}
 </style>
 <style>.hw-owner32{color:#694e38;font-size:1.05em}.hw-review-student32{margin:6px 6px 0 0;min-height:40px}</style>
+<style>
+.plan-summary{display:grid;gap:8px;padding:14px;background:#f5efe5;border:1px solid #ddd5c8;border-radius:10px;margin:12px 0;color:#594633}.plan-summary span{font-size:13px}.plan-track{height:7px;background:#e7dfd3;border-radius:8px;overflow:hidden}.plan-track div{height:100%;background:#8b694d}.plan-card summary{display:flex;align-items:center;gap:12px;list-style:none}.plan-card summary::-webkit-details-marker{display:none}.plan-card summary:after{content:'⌄';margin-left:auto}.plan-card[open] summary:after{content:'⌃'}.plan-card summary strong{flex:1;min-width:0;overflow-wrap:anywhere}.plan-card summary small{display:block;font-size:11px;font-weight:400;color:#75685a}.plan-inner{padding-top:14px}.plan-bar{display:flex;overflow:hidden;border-radius:7px;min-height:48px}.plan-bar>div{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;text-align:center;border-right:1px solid white;font-size:12px;color:#49392c;padding:3px 0}.plan-bar span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.plan-bar b{font-size:11px;white-space:nowrap}.plan-axis{display:flex;justify-content:space-between;font-size:12px;color:#75685a;margin:5px 0 10px}.plan-table>div{display:grid;grid-template-columns:9px minmax(72px,1fr) minmax(0,2fr) 46px;gap:7px;align-items:center;padding:8px 0;border-bottom:1px solid #eee8de;font-size:13px}.plan-table i{width:8px;height:8px;border-radius:50%}.plan-table small{text-align:right;white-space:nowrap}.plan-record{display:grid;gap:10px;margin-top:16px;border-top:1px solid #e6ded1}.plan-record label,.plan-dialog label{display:grid;gap:4px;font-size:14px}.plan-record .plan-check{display:flex;align-items:center;gap:8px}.plan-dialog{width:min(640px,100%);background:#fff!important}.plan-dialog form{display:grid;gap:10px}.plan-edit-row{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #eee8de;padding:8px 0}.plan-edit-row small{display:block;color:#75685a}.plan-edit-box{background:#f6f2eb;padding:12px;display:grid;gap:8px;border-radius:8px}.plan-edit-row button{min-height:34px;padding:5px 10px}@media(max-width:480px){.plan-card summary{gap:7px;font-size:13px}.plan-table>div{font-size:12px;gap:5px}.plan-bar span{font-size:10px}.plan-bar b{font-size:10px}.plan-record .formgrid{grid-template-columns:1fr 1fr}}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -472,6 +475,7 @@ const schedule={
 
 const names={
   home:"今日課程",
+  plans:"課程規劃",
   announcements:"公告欄",
   quizzes:"課前小測驗",
   progress:"課程進度",
@@ -963,12 +967,12 @@ function csvEscape(x){const s=String(x??'');return '"'+s.replace(/"/g,'""')+'"'}
 async function renderBackup(){
  if(!isAdmin()){$('#content').innerHTML='<p>僅老師可匯出資料</p>';return}
  const host=$('#content');host.innerHTML=`<h2>💾 匯出資料</h2><p class="muted">只下載老師有權限讀取的資料。請妥善保管，檔案可能包含學生個人資料。</p><button id="exportJson">匯出完整 JSON</button><button id="exportCsv" class="secondary">匯出各類 CSV（ZIP 需自行壓縮）</button>`;
- async function collect(){const kinds=['users','progress','homework','grades','attendance','diaries','announcements','quizzes','quizSubmissions','quizAttempts','quizBanks','petEvents','pets','settings'];const all={exportedAt:new Date().toISOString()};for(const kind of kinds){try{const snap=await getDocs(collection(db,kind));all[kind]=snap.docs.map(d=>({id:d.id,...d.data()}))}catch(e){all[kind]={error:e.message}}}return all}
+ async function collect(){const kinds=['users','progress','homework','grades','attendance','diaries','announcements','quizzes','quizSubmissions','quizAttempts','quizBanks','petEvents','pets','settings','lessonPlans'];const all={exportedAt:new Date().toISOString()};for(const kind of kinds){try{const snap=await getDocs(collection(db,kind));all[kind]=snap.docs.map(d=>({id:d.id,...d.data()}))}catch(e){all[kind]={error:e.message}}}return all}
  host.querySelector('#exportJson').onclick=async e=>{e.target.disabled=true;try{const data=await collect();downloadData('學習角落_備份_'+today()+'.json',JSON.stringify(data,null,2),'application/json;charset=utf-8');msg('JSON 匯出完成')}catch(err){msg(err.message,true)}finally{e.target.disabled=false}};
  host.querySelector('#exportCsv').onclick=async e=>{e.target.disabled=true;try{const data=await collect();for(const [kind,items] of Object.entries(data)){if(!Array.isArray(items)||!items.length)continue;const keys=[...new Set(items.flatMap(x=>Object.keys(x)))];const csv='\uFEFF'+[keys.join(','),...items.map(x=>keys.map(k=>csvEscape(typeof x[k]==='object'?JSON.stringify(x[k]):x[k])).join(','))].join('\r\n');downloadData(kind+'_'+today()+'.csv',csv,'text/csv;charset=utf-8')}msg('CSV 已匯出，請查看下載資料夾')}catch(err){msg(err.message,true)}finally{e.target.disabled=false}};
 }
 
-function navIcon25(k){const paths={home:'M3 10l9-7 9 7v10H5V10 M9 20v-7h6v7',homework:'M6 5h12v16H6z M9 3h6v4H9z M9 11h6 M9 15h6',grades:'M4 19V5 M4 19h16 M8 16v-5 M12 16V8 M16 16V4',progress:'M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3z M12 7v14',pet:'M4 10h16v11H4z M3 6h18v4H3z M12 6v15 M12 6C4 6 6 0 10 3l2 3 M12 6c8 0 6-6 2-3z',students:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M2 21v-3a7 7 0 0 1 14 0v3 M17 4a4 4 0 0 1 0 8 M18 15a5 5 0 0 1 4 5'};return `<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]||paths.home}"/></svg>`}
+function navIcon25(k){const paths={plans:"M4 5h16v16H4z M4 10h16 M8 3v4 M16 3v4 M8 14h3 M14 14h2 M8 17h3",home:'M3 10l9-7 9 7v10H5V10 M9 20v-7h6v7',homework:'M6 5h12v16H6z M9 3h6v4H9z M9 11h6 M9 15h6',grades:'M4 19V5 M4 19h16 M8 16v-5 M12 16V8 M16 16V4',progress:'M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3z M12 7v14',pet:'M4 10h16v11H4z M3 6h18v4H3z M12 6v15 M12 6C4 6 6 0 10 3l2 3 M12 6c8 0 6-6 2-3z',students:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M2 21v-3a7 7 0 0 1 14 0v3 M17 4a4 4 0 0 1 0 8 M18 15a5 5 0 0 1 4 5'};return `<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]||paths.home}"/></svg>`}
 // 2.6: individual and batch learning management; no data migration.
 let learningMode26='individual',batchSubject26='理化';
 const gradeIdentity26=(uid,d)=>JSON.stringify([uid,String(d.subject||'').trim(),String(d.date||''),String(d.title||'').normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase()]);
@@ -1063,11 +1067,11 @@ function render(){
     </div>
   `).join("");
 
-  $("#tabs").innerHTML=Object.entries(names).filter(([key])=>key!=="students"||isAdmin()).map(
+  $("#tabs").innerHTML=Object.entries(names).filter(([key])=>!["students","plans"].includes(key)||isAdmin()).map(
     ([key,label])=>`
       <button data-tab="${key}"
         class="${tab===key?"active":""}">
-        ${({home:"🏠",announcements:"📢",progress:"📖",homework:"📝",grades:"📊",analytics:"📈",backup:"💾",attendance:"📅",students:"👩‍🏫",pet:"🐣",diary:"💌",quizzes:"🧪"})[key]} ${label}
+        ${({home:"🏠",announcements:"📢",progress:"📖",homework:"📝",grades:"📊",analytics:"📈",backup:"💾",attendance:"📅",students:"👩‍🏫",pet:"🐣",diary:"💌",quizzes:"🧪",plans:"📅"})[key]} ${label}
       </button>
     `
   ).join("");
@@ -1080,13 +1084,14 @@ function render(){
     };
   });
 
-  const navItems=isAdmin()?[["home","主頁"],["homework","作業"],["grades","學習"],["pet","獎品"],["students","學生"]]:[["home","主頁"],["homework","作業"],["progress","學習"],["pet","小屋"]];
-  $("#v2Nav").innerHTML=navItems.map(([k,l])=>`<button class="${(tab===k||(isAdmin()&&k==="grades"&&["progress","attendance","lesson"].includes(tab)))?"active":""}" data-v2-tab="${k}">${navIcon25(k)}<span>${l}</span></button>`).join("");
+  const navItems=isAdmin()?[["home","主頁"],["homework","作業"],["grades","學習"],["plans","規劃"],["students","學生"]]:[["home","主頁"],["homework","作業"],["progress","學習"],["pet","小屋"]];
+  $("#v2Nav").innerHTML=navItems.map(([k,l])=>`<button class="${(tab===k||(isAdmin()&&k==="students"&&tab==="pet")||(isAdmin()&&k==="grades"&&["progress","attendance","lesson"].includes(tab)))?"active":""}" data-v2-tab="${k}">${navIcon25(k)}<span>${l}</span></button>`).join("");
   $("#v2Nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.v2Tab;render()});
   if(tab==="lesson"&&isAdmin()){renderLessonEntry();return;}
   if(tab==="announcements"){renderAnnouncements();return;}
   if(tab==="quizzes"){renderQuizzes();return;}
-  if(tab==="pet"){renderPet();return;}
+  if(tab==="plans"){if(isAdmin()){renderPlanner();return;}tab="home";}
+   if(tab==="pet"){renderPet();return;}
   if(tab==="analytics"){renderAnalytics();return;}
   if(tab==="backup"){renderBackup();return;}
   if(tab==="diary"){renderDiary();return;}
@@ -1308,6 +1313,7 @@ function renderPet(){
   <section class="reward-card"><h3>📒 經驗值獲得紀錄</h3><p class="muted">記錄每次獲得或調整 XP 的原因，方便學生回顧、老師核對。</p><div id="xpHistoryRecords"><p class="muted">正在載入經驗紀錄…</p></div></section>
   ${isAdmin()?`<section class="reward-card"><h3>🎲 抽獎機率設定</h3><p class="muted">免費前端抽獎，機率可調整，但無法保證防竄改。</p><div class="formgrid"><label>飲料券 %<input id="lotteryDrink" type="number" min="0" max="100" value="60"></label><label>現金券 %<input id="lotteryCash" type="number" min="0" max="100" value="10"></label><label>作業減免券 %<input id="lotteryHomework" type="number" min="0" max="100" value="30"></label></div><button id="saveLottery">儲存機率</button></section><section class="reward-card" id="xpPanel27"></section><section class="reward-card" id="simPanel27"></section>`:''}`;
   wireTeacherStudentChooser();
+  if(isAdmin())addStudentNav(true);
   bindStarterGift();
   document.querySelectorAll('[data-furniture]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{const uid=activeUid(),f=furnitureCatalog.find(x=>x.id===b.dataset.furniture);await runTransaction(db,async tx=>{const ref=doc(db,'pets',uid),snap=await tx.get(ref),d=snap.data();if(!d?.furniture?.includes(f.id))throw Error('尚未擁有');tx.update(ref,{room:{...(d.room||{}),[f.slot]:f.id}})});await loadExtras();renderPet()}catch(e){b.disabled=false;msg(e.message,true)}});
   loadXpHistory(activeUid());
@@ -2573,7 +2579,7 @@ async function fillPetCards23(){
 function renderStudentManagement(){
   if(!isAdmin())return;
   $("#content").innerHTML=`
-    <h2>學生管理</h2><div class="hw-tabs23"><button id="petMode23" class="${studentMode23==='pets'?'':'secondary'}">寵物總覽</button><button id="accountMode23" class="${studentMode23==='accounts'?'':'secondary'}">帳號管理</button></div><div id="petCards23" class="pet-grid23" ${studentMode23==='pets'?'':'hidden'}></div><div ${studentMode23==='accounts'?'':'hidden'}>
+    <h2>學生管理</h2><div class="hw-tabs23"><button id="petMode23" class="${studentMode23==='pets'?'':'secondary'}">寵物總覽</button><button id="accountMode23" class="${studentMode23==='accounts'?'':'secondary'}">帳號管理</button><button id="rewardModePlan" class="secondary">獎品管理</button></div><div id="petCards23" class="pet-grid23" ${studentMode23==='pets'?'':'hidden'}></div><div ${studentMode23==='accounts'?'':'hidden'}>
     <p class="muted">新增學生後，會自動建立登入帳號和學生資料。老師不會被登出。</p>
     <form id="createStudentForm" class="formgrid">
       <label>學生姓名<input name="name" required maxlength="40" placeholder="例如：王小明"></label>
@@ -2590,6 +2596,7 @@ function renderStudentManagement(){
       </div>`).join(""):'<div class="empty">目前沒有學生</div>'}</div>
     <p class="muted">停用後學生無法使用網站，資料保留，可隨時恢復。永久刪除請依提示到 Firebase Console 手動完成（網站不呼叫付費後端函式）。</p>
   </div>`;
+  $('#rewardModePlan').onclick=()=>{tab='pet';render()};
   $('#petMode23').onclick=()=>{studentMode23='pets';renderStudentManagement()};$('#accountMode23').onclick=()=>{studentMode23='accounts';renderStudentManagement()};if(studentMode23==='pets')fillPetCards23();
   $("#createStudentForm").onsubmit=async e=>{
     e.preventDefault();
@@ -2767,6 +2774,48 @@ $("#loginForm").onsubmit=async e=>{
 
 $("#logout").onclick=()=>signOut(auth);
 
+/* 3.2 老師專用課程規劃 */
+let plannerFilter='全部',plannerOpen='',plannerRequest=0;
+const plannerColors={'小考':'#d9c29e','訂正':'#e4d7c9','教學':'#dce8f1','休息':'#eeeae3','測驗':'#cbdcc9'};
+const seg=(type,range,minutes,label=type)=>({type,range,minutes,label});
+function plannerSeed(){
+ const m=(date,title,pre,a,b,test,last=false)=>({date,subject:'數學',title,phase:'新課程',duration:120,parts:[seg('小考',pre,15,'課前小考'),seg('訂正','小考錯題',10),seg('教學',a,35,'例題＋學生演練'),seg('休息','',5),seg('教學',b,last?35:30,'例題＋學生演練'),seg('測驗',test,15,'當堂測驗'),seg('訂正','當堂錯題',last?5:10)]});
+ const b=(date,title,pre,a,c,d,range)=>({date,subject:'生物',title,phase:'新課程',duration:120,parts:[seg('小考',pre,15,'課前小考'),seg('訂正','小考錯題',10),seg('教學',a,25,'知識及重點'),seg('教學',c,15,'知識及重點'),seg('休息','',5),seg('教學',d,20,'知識及重點'),seg('教學',range,15,'講義選擇題'),seg('訂正','選擇題解析',7),seg('測驗',range,8,'閉書測驗')]});
+ const r=(date,subject,phase,pre,range)=>({date,subject,title:range+'｜'+phase,phase,duration:120,parts:[seg('小考',pre,10,'課前小考'),seg('訂正','小考錯題',5),seg('測驗',range,45,phase),seg('休息','',5),seg('訂正','考卷批改',10),seg('教學','弱點補強',30,'錯題解析'),seg('測驗','錯題變化題',10,'重測'),seg('訂正','必會重點',5,'整理')]});
+ return [m('2026-12-14','3-2 一元一次方程式（上）','3-1 代數式化簡','等量公理、移項','基礎方程式、驗算','3-2 基礎方程式'),m('2026-12-17','3-2 一元一次方程式（下）','3-1、3-2（上）','括號、分數方程式','去分母、小數、綜合題','3-2 綜合計算'),b('2026-12-19','5-2、5-3、6-1、6-5','5-1 神經系統','5-2 內分泌系統','6-1 恆定性、6-5 血糖','5-3 動物行為與植物感應','5-2、5-3、6-1、6-5'),m('2026-12-24','3-3 應用問題','3-1、3-2','設未知數、列式','各類應用問題','3-3 應用問題',true),b('2026-12-26','6-2、6-3、6-4','第5章、6-1、6-5','6-2 呼吸作用與呼吸運動','6-3 體溫恆定','6-4 水分恆定','6-2～6-4'),r('2026-12-31','數學','段考測驗卷','第三章','第三章'),r('2027-01-02','生物','段考測驗卷','第五、六章','第五、六章'),r('2027-01-07','數學','歷屆考古題','12/31 錯題','第三章'),r('2027-01-09','生物','歷屆考古題','1/2 錯題','第五、六章')];
+}
+function plannerBar(p){const total=p.parts.reduce((n,x)=>n+x.minutes,0)||1;return `<div class="plan-bar">${p.parts.map(x=>`<div style="flex:${x.minutes} 1 0;background:${plannerColors[x.type]||'#eee'}" title="${esc(x.label+'：'+x.range+' '+x.minutes+'分')}">${x.minutes>=15?`<span>${esc(x.range||x.label)}</span>`:''}<b>${x.minutes}分</b></div>`).join('')}</div><div class="plan-axis"><span>0 分</span><span>${total} 分鐘</span></div>`;}
+async function renderPlanner(){
+ const host=$('#content'),uid=activeUid(),owner=me?.uid,req=++plannerRequest;
+ if(!isAdmin()){host.textContent='僅老師使用';return;}
+ host.innerHTML=`<div class="top"><h2>課程規劃</h2><button id="planAdd">＋ 新增課程</button></div>${teacherStudentChooser('選擇學生')}<div id="planBody" class="muted">讀取中…</div>`;wireTeacherStudentChooser();
+ if(!uid){$('#planBody').textContent='請先選擇學生';$('#planAdd').disabled=true;return;}
+ $('#planAdd').onclick=()=>plannerEdit(null,uid,owner);
+ const body=$('#planBody');let rows;
+ try{const snap=await getDocs(query(collection(db,'lessonPlans'),where('teacherId','==',owner),where('studentId','==',uid)));rows=snap.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>a.date.localeCompare(b.date));}catch(e){if(req===plannerRequest&&body.isConnected)body.textContent='讀取失敗：'+e.message+'。請確認 lessonPlans 的 Firestore 權限。';return;}
+ if(req!==plannerRequest||!body.isConnected||tab!=='plans'||activeUid()!==uid)return;
+ const done=rows.filter(p=>p.done).length,remain=rows.filter(p=>!p.done).reduce((n,p)=>n+p.duration,0);
+ body.className='';body.innerHTML=`<div class="plan-summary"><b>已完成 ${done} / ${rows.length} 堂</b><span>剩餘 ${rows.length-done} 堂・${remain} 分鐘</span><div class="plan-track"><div style="width:${rows.length?done/rows.length*100:0}%"></div></div></div><div class="learn-tabs26">${['全部',...SUBJECT_OPTIONS].map(s=>`<button class="${s===plannerFilter?'':'secondary'}" data-pfilter="${s}">${s}</button>`).join('')}</div><div class="actions"><button class="secondary" id="planSeed">匯入國一期末九堂規劃</button></div><p class="muted" style="font-size:13px">匯入前請確認目前選擇的是正確學生。考試 2027/1/11～12。</p><div id="planList"></div>`;
+ body.querySelectorAll('[data-pfilter]').forEach(btn=>btn.onclick=()=>{plannerFilter=btn.dataset.pfilter;renderPlanner()});
+ body.querySelector('#planSeed').onclick=async e=>{if(!confirm('將九堂國一期末規劃加入 '+(students.find(s=>s.uid===uid)?.name||'目前學生')+'？已存在的同日期同科目規劃會略過。'))return; e.target.disabled=true;try{const batch=writeBatch(db);for(const p of plannerSeed()){if(rows.some(x=>x.date===p.date&&x.subject===p.subject))continue;const ref=doc(db,'lessonPlans',`${owner}_${uid}_${p.date}_${p.subject}`);batch.set(ref,{...p,teacherId:owner,studentId:uid,done:false,createdAt:serverTimestamp()});}await batch.commit();if(tab==='plans'&&activeUid()===uid)renderPlanner();}catch(err){msg('匯入失敗：'+err.message,true);e.target.disabled=false;}};
+ const list=body.querySelector('#planList'),visible=rows.filter(p=>plannerFilter==='全部'||p.subject===plannerFilter),next=visible.find(p=>!p.done)?.id;
+ for(const p of visible){const card=document.createElement('details');card.className='progress26 plan-card';card.open=plannerOpen===p.id||(!plannerOpen&&next===p.id);card.innerHTML=`<summary><span>${esc(p.date.slice(5))}・${esc(p.subject)}<small>${esc(p.phase)}${p.done?'・已完成':''}</small></span><strong>${esc(p.title)}</strong><span class="muted">${p.duration}分</span></summary><div class="plan-inner">${plannerBar(p)}<div class="plan-table">${p.parts.map(x=>`<div><i style="background:${plannerColors[x.type]||'#eee'}"></i><b>${esc(x.label)}</b><span>${esc(x.range||'—')}</span><small>${x.minutes} 分</small></div>`).join('')}</div><div class="actions"><button class="secondary" data-edit>編輯規劃</button><button class="danger" data-delete>刪除</button></div><form class="plan-record"><h3>測驗成績與課後紀錄</h3><div class="formgrid"><label>課前小考<input name="before" type="number" min="0" max="100" step="any" value="${esc(p.before??'')}"></label><label>${p.phase==='新課程'?'當堂測驗':esc(p.phase)}<input name="after" type="number" min="0" max="100" step="any" value="${esc(p.after??'')}"></label></div><label>實際完成進度<input name="actual" value="${esc(p.actual||'')}"></label><label>學生學習狀況<textarea name="note" rows="2">${esc(p.note||'')}</textarea></label><label>下次加強範圍<input name="next" value="${esc(p.next||'')}"></label><label class="plan-check"><input type="checkbox" name="done" ${p.done?'checked':''}> 本堂課程已完成</label><button type="submit">儲存紀錄</button><p data-result role="status"></p></form></div>`;
+ card.addEventListener('toggle',()=>{if(card.open)plannerOpen=p.id;});list.append(card);
+ card.querySelector('[data-edit]').onclick=()=>plannerEdit(p,uid,owner);
+ card.querySelector('[data-delete]').onclick=async()=>{if(!confirm('確定刪除這堂規劃與課後紀錄？'))return;try{await deleteDoc(doc(db,'lessonPlans',p.id));if(tab==='plans'&&activeUid()===uid)renderPlanner()}catch(e){msg(e.message,true)}};
+ const f=card.querySelector('form');f.onsubmit=async e=>{e.preventDefault();const btn=f.querySelector('button'),out=f.querySelector('[data-result]');btn.disabled=true;try{const data=Object.fromEntries(new FormData(f));for(const k of ['before','after'])data[k]=data[k]===''?null:Number(data[k]);data.done=f.elements.done.checked;await updateDoc(doc(db,'lessonPlans',p.id),{...data,updatedAt:serverTimestamp()});plannerOpen=p.id;if(tab==='plans'&&activeUid()===uid)renderPlanner();}catch(err){out.textContent=err.message;btn.disabled=false;}};
+ }if(!visible.length)list.innerHTML='<p class="empty">目前沒有課程規劃。</p>';
+}
+function plannerEdit(p,uid,owner){
+ if(!isAdmin()||!uid)return;const draft=structuredClone(p||{date:today(),subject:'數學',phase:'新課程',title:'',duration:120,parts:[seg('小考','',15,'課前小考'),seg('教學','',80,'例題＋學生演練'),seg('測驗','',15,'當堂測驗'),seg('訂正','',10)]});
+ const modal=document.createElement('div');modal.className='pet-modal';modal.innerHTML=`<div class="pet-dialog plan-dialog"><form><h2>${p?'編輯':'新增'}課程規劃</h2><div class="formgrid"><label>日期<input name="date" type="date" required value="${esc(draft.date)}"></label><label>科目<select name="subject">${SUBJECT_OPTIONS.map(s=>`<option ${s===draft.subject?'selected':''}>${s}</option>`).join('')}</select></label><label>階段<select name="phase">${['新課程','段考測驗卷','歷屆考古題'].map(s=>`<option ${s===draft.phase?'selected':''}>${s}</option>`).join('')}</select></label><label>總分鐘<input name="duration" type="number" min="1" max="600" required value="${draft.duration}"></label></div><label>課程進度<input name="title" required value="${esc(draft.title)}"></label><h3>時間及範圍分配</h3><div data-preview></div><div data-parts></div><div class="actions"><button type="button" class="secondary" data-add>＋ 新增區段</button></div><p data-total></p><div class="actions"><button type="submit">儲存規劃</button><button type="button" class="secondary" data-close>取消</button></div><p data-error role="status"></p></form></div>`;document.body.append(modal);const f=modal.querySelector('form');let open=-1;
+ function draw(){modal.querySelector('[data-preview]').innerHTML=plannerBar(draft);const host=modal.querySelector('[data-parts]');host.innerHTML=draft.parts.map((x,i)=>`<div class="plan-edit-row"><div><b>${esc(x.label)}</b><small>${esc(x.range||'—')}・${x.minutes}分</small></div><button type="button" class="secondary" data-row="${i}">編輯</button></div>${open===i?`<div class="plan-edit-box"><label>類型<select data-type>${Object.keys(plannerColors).map(t=>`<option ${t===x.type?'selected':''}>${t}</option>`).join('')}</select></label><label>項目<input data-label value="${esc(x.label)}"></label><label>範圍<input data-range value="${esc(x.range)}"></label><label>分鐘<input type="number" min="1" max="600" data-min value="${x.minutes}"></label><div class="actions"><button type="button" class="danger" data-remove>刪除區段</button><button type="button" data-ok>確認</button></div></div>`:''}`).join('');host.querySelectorAll('[data-row]').forEach(b=>b.onclick=()=>{open=Number(b.dataset.row);draw()});if(open>=0){host.querySelector('[data-ok]').onclick=()=>{const n=Number(host.querySelector('[data-min]').value);if(!Number.isInteger(n)||n<1||n>600){alert('請填寫正整數分鐘');return;}draft.parts[open]={type:host.querySelector('[data-type]').value,label:host.querySelector('[data-label]').value.trim()||'教學',range:host.querySelector('[data-range]').value.trim(),minutes:n};open=-1;draw()};host.querySelector('[data-remove]').onclick=()=>{draft.parts.splice(open,1);open=-1;draw()};}modal.querySelector('[data-total]').textContent='已分配 '+draft.parts.reduce((n,x)=>n+x.minutes,0)+' / '+f.elements.duration.value+' 分鐘';}
+ f.elements.duration.oninput=()=>{modal.querySelector('[data-total]').textContent='已分配 '+draft.parts.reduce((n,x)=>n+x.minutes,0)+' / '+f.elements.duration.value+' 分鐘'};modal.querySelector('[data-add]').onclick=()=>{if(open>=0){alert('請先確認目前區段');return;}draft.parts.push(seg('教學','',10));open=draft.parts.length-1;draw()};modal.querySelector('[data-close]').onclick=()=>modal.remove();draw();
+ f.onsubmit=async e=>{e.preventDefault();const out=modal.querySelector('[data-error]'),btn=f.querySelector('[type=submit]');if(open>=0){out.textContent='請先確認目前區段';return;}const values=Object.fromEntries(new FormData(f));const duration=Number(values.duration);if(!draft.parts.length||draft.parts.reduce((n,x)=>n+x.minutes,0)!==duration){out.textContent='分配時間必須等於總時間';return;}btn.disabled=true;try{const data={...values,duration,parts:draft.parts,teacherId:owner,studentId:uid,updatedAt:serverTimestamp()};if(p)await updateDoc(doc(db,'lessonPlans',p.id),data);else{const ref=await addDoc(collection(db,'lessonPlans'),{...data,done:false,createdAt:serverTimestamp()});plannerOpen=ref.id;}modal.remove();if(tab==='plans'&&activeUid()===uid)renderPlanner()}catch(err){out.textContent=err.message;btn.disabled=false}};
+}
+
+function addStudentNav(){const host=$('#content');if(!host||host.querySelector('[data-back-students]'))return;const nav=document.createElement('div');nav.className='learn-tabs26';nav.innerHTML='<button class="secondary" data-back-students>返回學生管理</button><button>獎品管理</button>';nav.querySelector('[data-back-students]').onclick=()=>{tab='students';render()};host.prepend(nav);}
+
 onAuthStateChanged(auth,async user=>{
   me=user;
 
@@ -2777,6 +2826,7 @@ onAuthStateChanged(auth,async user=>{
 
   if(!user){
     profile=null;
+    tab="home";plannerOpen="";plannerFilter="全部";
     selected="";
     cache={};
     announcements=[];
